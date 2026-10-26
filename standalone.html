@@ -1,0 +1,1631 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#E21818" />
+  <title>Placingnes | Global Tech &amp; Digital Marketing Agency</title>
+  <meta name="description" content="Placingnes — Enterprise AI Systems, Custom SaaS, Mobile Apps &amp; High-ROAS Performance Digital Marketing. Serving clients in US, UK, UAE &amp; APAC." />
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bangers&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- React 18 & Babel for Instant In-Browser Execution -->
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <style>
+    :root {
+      --red: #E21818;
+      --yellow: #FFD700;
+      --black: #080808;
+      --white: #FFFFFF;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      background-color: var(--white);
+      background-image: radial-gradient(circle, #d1d5db 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: var(--black);
+      font-family: 'Montserrat', sans-serif;
+      overflow-x: hidden;
+      letter-spacing: -0.01em;
+    }
+
+    .fc {
+      font-family: 'Bangers', cursive;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .font-tech {
+      font-family: 'Anton', sans-serif;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .panel {
+      background: var(--white);
+      border: 3px solid var(--black);
+      box-shadow: 5px 5px 0 var(--black);
+      transition: transform .18s cubic-bezier(0.16, 1, 0.3, 1), box-shadow .18s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+    }
+
+    .panel:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 9px 9px 0 var(--black);
+      z-index: 10;
+    }
+
+    .panel-red    { background: var(--red); color: var(--white); }
+    .panel-yellow { background: var(--yellow); color: var(--black); }
+    .panel-black  { background: var(--black); color: var(--white); }
+
+    .btn {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      font-size: 0.95rem;
+      padding: 13px 26px;
+      border: 3px solid var(--black);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all .12s cubic-bezier(0.16, 1, 0.3, 1);
+      text-decoration: none;
+      line-height: 1;
+    }
+
+    .btn-red {
+      background: var(--red); color: var(--white);
+      box-shadow: 4px 4px 0 var(--black);
+    }
+    .btn-red:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--black); background: #c41414; }
+    .btn-red:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--black); }
+
+    .btn-yellow {
+      background: var(--yellow); color: var(--black);
+      box-shadow: 4px 4px 0 var(--black);
+    }
+    .btn-yellow:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--black); }
+    .btn-yellow:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--black); }
+
+    .btn-outline {
+      background: var(--white); color: var(--black);
+      box-shadow: 4px 4px 0 var(--black);
+    }
+    .btn-outline:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--black); background: var(--yellow); }
+    .btn-outline:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--black); }
+
+    .tag {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      background: var(--yellow);
+      color: var(--black);
+      border: 2px solid var(--black);
+      padding: 4px 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 2px 2px 0 var(--black);
+    }
+
+    .tag-red   { background: var(--red); color: var(--white); }
+    .tag-black { background: var(--black); color: var(--white); }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #10B981;
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.4);
+      animation: pulseGreen 1.8s infinite;
+    }
+    @keyframes pulseGreen {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+      70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    .cinput {
+      border: 3px solid var(--black);
+      background: var(--white);
+      color: var(--black);
+      font-weight: 600;
+      font-size: 0.95rem;
+      font-family: 'Montserrat', sans-serif;
+      box-shadow: 3px 3px 0 var(--black);
+      transition: all .15s ease;
+      width: 100%;
+      padding: 13px 16px;
+      display: block;
+    }
+    .cinput:focus {
+      outline: none;
+      box-shadow: 4px 4px 0 var(--red);
+      transform: translate(-1px, -1px);
+    }
+
+    .ticker-wrap {
+      overflow: hidden;
+      border-top: 3px solid var(--black);
+      border-bottom: 3px solid var(--black);
+      background: var(--yellow);
+    }
+    .ticker-inner {
+      display: flex;
+      white-space: nowrap;
+      animation: scroll-ticker 32s linear infinite;
+    }
+    @keyframes scroll-ticker {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    .ht-dark {
+      background-color: #0A0A0E;
+      background-image: 
+        radial-gradient(circle, rgba(255,255,255,.08) 1px, transparent 1px),
+        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+      background-size: 20px 20px, 40px 40px, 40px 40px;
+    }
+
+    .speed {
+      background-image: 
+        radial-gradient(circle, rgba(0,0,0,.08) 1px, transparent 1px),
+        linear-gradient(rgba(0,0,0,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,0,0,0.02) 1px, transparent 1px);
+      background-size: 24px 24px, 48px 48px, 48px 48px;
+    }
+
+    .comic-grid { display: grid; border: 3px solid var(--black); }
+    .comic-grid > * { border: 0; box-shadow: none; border-radius: 0; }
+    @media (min-width: 768px) {
+      .comic-grid {
+        grid-template-columns: 1.2fr 1fr;
+        grid-template-rows: auto auto;
+      }
+      .comic-grid > *:nth-child(1) { border-right: 3px solid var(--black); border-bottom: 3px solid var(--black); }
+      .comic-grid > *:nth-child(2) { border-bottom: 3px solid var(--black); }
+      .comic-grid > *:nth-child(3) { border-right: 3px solid var(--black); }
+    }
+    @media (max-width: 767px) {
+      .comic-grid > * + * { border-top: 3px solid var(--black); }
+    }
+
+    .panel-insta {
+      background: linear-gradient(145deg, #f58529 0%, #dc2743 55%, #bc1888 100%);
+      color: #fff;
+    }
+    .panel-saas {
+      background: linear-gradient(145deg, #0a66c2 0%, #084f9c 50%, #053d7a 100%);
+      color: #fff;
+    }
+
+    .ibox {
+      width: 50px; height: 50px;
+      border: 3px solid var(--black);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+      box-shadow: 3px 3px 0 var(--black);
+    }
+
+    .brand-logo { display: inline-block; text-decoration: none; line-height: 1; }
+    .brand-logo__word {
+      position: relative;
+      display: inline-block;
+      font-family: 'Anton', sans-serif;
+      font-weight: 400;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      line-height: 0.9;
+      color: #C42020;
+      background-image: linear-gradient(180deg, #E21818 0%, #A51D1D 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(-1px 1px 0 #7A1212)
+              drop-shadow(-2px 2px 0 #7A1212)
+              drop-shadow(-3px 3px 0 #080808)
+              drop-shadow(-4px 4px 0 #080808);
+    }
+    .brand-logo__word::before {
+      content: attr(data-text);
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      color: transparent;
+      -webkit-text-stroke: 4px #080808;
+      paint-order: stroke fill;
+    }
+    .brand-logo__word::after {
+      content: attr(data-text);
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      color: transparent;
+      -webkit-text-stroke: 2px #ffffff;
+      paint-order: stroke fill;
+    }
+
+    .brand-logo--sm .brand-logo__word { font-size: 1.6rem; }
+    .brand-logo--footer { display: block; padding-bottom: 10px; }
+
+    @media (max-width: 767px) {
+      .btn { width: 100%; min-height: 48px; }
+      .panel { box-shadow: 4px 4px 0 var(--black); }
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <!-- React Babel Application Component -->
+  <script type="text/babel">
+    const { useState, useEffect } = React;
+
+    function BrandLogo({ size = 'sm', className = '' }) {
+      const sizeClass = {
+        sm: 'brand-logo--sm',
+        footer: 'brand-logo--sm brand-logo--footer'
+      }[size] || 'brand-logo--sm';
+
+      const handleClick = (e) => {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (window.history.pushState) {
+          window.history.pushState(null, '', window.location.pathname);
+        }
+      };
+
+      return (
+        <a href="#" onClick={handleClick} className={`brand-logo ${sizeClass} ${className}`} aria-label="Placingnes">
+          <span className="brand-logo__word" data-text="PLACINGNES">PLACINGNES</span>
+        </a>
+      );
+    }
+
+    function Navbar() {
+      const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+      const [scrolled, setScrolled] = useState(false);
+
+      useEffect(() => {
+        const handleScroll = () => setScrolled(window.scrollY > 20);
+        window.addEventListener('scroll', handleScroll, { passive: true });
+        return () => window.removeEventListener('scroll', handleScroll);
+      }, []);
+
+      const closeMenu = () => setMobileMenuOpen(false);
+
+      return (
+        <header>
+          <nav
+            id="navbar"
+            className={`fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md transition-all duration-200 ${
+              scrolled ? 'shadow-md border-b-2 border-black py-3' : 'border-b-2 border-black py-3.5'
+            }`}
+          >
+            <div className="mx-auto flex max-w-7xl items-center justify-between px-4 md:px-6">
+              <div className="flex items-center gap-3">
+                <BrandLogo size="sm" />
+              </div>
+
+              <div className="hidden items-center gap-8 lg:flex font-bold text-sm tracking-wide text-gray-800">
+                <a href="#services" className="hover:text-red-600 transition-colors">Services</a>
+                <a href="#portfolio" className="hover:text-red-600 transition-colors">Case Studies</a>
+                <a href="#about" className="hover:text-red-600 transition-colors">About</a>
+                <a href="#team" className="hover:text-red-600 transition-colors">Team</a>
+                <a href="#process" className="hover:text-red-600 transition-colors">Process</a>
+                <a href="#pricing" className="hover:text-red-600 transition-colors">Pricing</a>
+                <a href="#testimonials" className="hover:text-red-600 transition-colors">Reviews</a>
+              </div>
+
+              <div className="flex items-center gap-4">
+                <div className="hidden xl:flex items-center gap-2 text-xs font-semibold text-gray-700 bg-gray-50 border border-gray-300 px-3 py-1.5 rounded-full">
+                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                  <span>Available for New Projects</span>
+                </div>
+
+                <a href="#contact" className="btn btn-red text-xs py-2.5 px-5 hidden sm:inline-flex">
+                  <span>Get in Touch</span>
+                  <i className="fa-solid fa-arrow-right text-[11px]" />
+                </a>
+
+                <button
+                  id="menuBtn"
+                  className="w-10 h-10 border-2 border-black flex items-center justify-center text-lg lg:hidden cursor-pointer bg-white hover:bg-gray-100 transition-colors"
+                  type="button"
+                  aria-label="Toggle menu"
+                  onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                >
+                  <i className={`fa-solid ${mobileMenuOpen ? 'fa-xmark' : 'fa-bars'}`} />
+                </button>
+              </div>
+            </div>
+
+            <div
+              id="mobile-menu"
+              className={`${mobileMenuOpen ? 'block' : 'hidden'} border-t-2 border-black bg-white px-5 py-5 lg:hidden font-bold text-sm`}
+            >
+              <div className="flex flex-col gap-1.5">
+                <a href="#services" onClick={closeMenu} className="px-3 py-2.5 hover:bg-yellow-100 border border-transparent hover:border-black transition-colors rounded-sm">Services</a>
+                <a href="#portfolio" onClick={closeMenu} className="px-3 py-2.5 hover:bg-yellow-100 border border-transparent hover:border-black transition-colors rounded-sm">Case Studies</a>
+                <a href="#about" onClick={closeMenu} className="px-3 py-2.5 hover:bg-yellow-100 border border-transparent hover:border-black transition-colors rounded-sm">About</a>
+                <a href="#team" onClick={closeMenu} className="px-3 py-2.5 hover:bg-yellow-100 border border-transparent hover:border-black transition-colors rounded-sm">Team</a>
+                <a href="#process" onClick={closeMenu} className="px-3 py-2.5 hover:bg-yellow-100 border border-transparent hover:border-black transition-colors rounded-sm">Process</a>
+                <a href="#pricing" onClick={closeMenu} className="px-3 py-2.5 hover:bg-yellow-100 border border-transparent hover:border-black transition-colors rounded-sm">Pricing</a>
+                <a href="#testimonials" onClick={closeMenu} className="px-3 py-2.5 hover:bg-yellow-100 border border-transparent hover:border-black transition-colors rounded-sm">Reviews</a>
+                <div className="pt-3 mt-2 border-t border-gray-200">
+                  <a href="#contact" onClick={closeMenu} className="btn btn-red w-full text-center block text-sm py-3">Get in Touch</a>
+                </div>
+              </div>
+            </div>
+          </nav>
+        </header>
+      );
+    }
+
+    function Hero() {
+      const [counts, setCounts] = useState({ revenue: 0, projects: 0, retention: 0, roas: 0 });
+
+      useEffect(() => {
+        const duration = 1800;
+        const start = performance.now();
+        const step = (timestamp) => {
+          const progress = Math.min((timestamp - start) / duration, 1);
+          const factor = 1 - Math.pow(1 - progress, 3);
+          setCounts({
+            revenue: Math.round(42 * factor),
+            projects: Math.round(150 * factor),
+            retention: Math.round(95 * factor),
+            roas: (4.2 * factor).toFixed(1)
+          });
+          if (progress < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      }, []);
+
+      return (
+        <section id="hero" className="relative pt-28 pb-16 md:pt-32 md:pb-20 overflow-hidden speed bg-white">
+          <div className="mx-auto max-w-7xl px-4 md:px-6 relative z-10">
+            <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+              <div className="lg:col-span-7">
+                <div className="flex flex-wrap items-center gap-2 mb-4">
+                  <span className="tag tag-red">
+                    <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
+                    ENTERPRISE TECH &amp; DIGITAL MARKETING
+                  </span>
+                  <span className="tag tag-black hidden sm:inline-flex">GLOBAL AGENCY</span>
+                </div>
+
+                <h1 className="font-tech text-4xl sm:text-6xl md:text-7xl lg:text-[4.6rem] leading-[0.95] text-black tracking-tight mb-6">
+                  ENGINEERED FOR <span className="text-red-600 underline decoration-black decoration-4">VELOCITY</span>.<br />
+                  SCALED FOR <span className="bg-yellow-300 px-2 py-0.5 border-2 border-black">LEGENDARY</span> REVENUE.
+                </h1>
+
+                <div className="p-4 sm:p-5 bg-gray-50 border-3 border-black shadow-[4px_4px_0_#080808] mb-8">
+                  <p className="font-bold text-gray-800 text-base md:text-lg leading-relaxed">
+                    Placingnes is a premier global agency combining <strong className="text-black">Autonomous AI Systems, Custom SaaS &amp; Mobile Engineering</strong> with <strong className="text-red-600">high-ROAS performance marketing</strong>. We turn high-complexity technology into multi-million dollar revenue engines for ambitious international brands.
+                  </p>
+                  <div className="mt-3 pt-3 border-t-2 border-dashed border-gray-300 flex flex-wrap gap-x-6 gap-y-1 text-xs font-extrabold text-gray-600 uppercase tracking-wider">
+                    <span>🛡️ Strict NDA &amp; 100% IP Ownership</span>
+                    <span>⚡ 24/7 Global Timezone Support</span>
+                    <span>🌍 Clients in US, UK, UAE &amp; APAC</span>
+                  </div>
+                </div>
+
+                <div className="flex flex-col sm:flex-row gap-4 mb-10">
+                  <a href="#contact" className="btn btn-red text-base py-4 px-8 shadow-[5px_5px_0_#080808]">
+                    <span>Start Your Project</span>
+                    <i className="fa-solid fa-arrow-right" />
+                  </a>
+                  <a href="#services" className="btn btn-outline text-base py-4 px-8">
+                    <span>Explore Tech &amp; Marketing Stack</span>
+                  </a>
+                </div>
+
+                <div className="pt-6 border-t-3 border-black grid grid-cols-2 sm:grid-cols-4 gap-4">
+                  <div className="panel bg-white p-3 text-center">
+                    <p className="font-tech text-3xl sm:text-4xl text-red-600 leading-none">${counts.revenue}M+</p>
+                    <p className="text-[11px] font-extrabold uppercase text-gray-700 mt-1">Client ARR Scaled</p>
+                  </div>
+                  <div className="panel bg-white p-3 text-center">
+                    <p className="font-tech text-3xl sm:text-4xl text-black leading-none">{counts.projects}+</p>
+                    <p className="text-[11px] font-extrabold uppercase text-gray-700 mt-1">Projects Shipped</p>
+                  </div>
+                  <div className="panel bg-white p-3 text-center">
+                    <p className="font-tech text-3xl sm:text-4xl text-red-600 leading-none">{counts.retention}%</p>
+                    <p className="text-[11px] font-extrabold uppercase text-gray-700 mt-1">Client Retention</p>
+                  </div>
+                  <div className="panel bg-white p-3 text-center">
+                    <p className="font-tech text-3xl sm:text-4xl text-black leading-none">{counts.roas}x</p>
+                    <p className="text-[11px] font-extrabold uppercase text-gray-700 mt-1">Avg Verified ROAS</p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="lg:col-span-5 relative">
+                <div className="panel bg-black text-white p-0 overflow-hidden shadow-[8px_8px_0_#E21818] border-3 border-black">
+                  <div className="bg-[#18181E] px-4 py-2.5 border-b-2 border-[#2E2E38] flex justify-between items-center text-xs font-mono">
+                    <div className="flex items-center gap-2">
+                      <span className="w-3 h-3 rounded-full bg-red-500 inline-block" />
+                      <span className="w-3 h-3 rounded-full bg-yellow-400 inline-block" />
+                      <span className="w-3 h-3 rounded-full bg-green-500 inline-block" />
+                      <span className="text-gray-400 ml-2 font-bold">placingnes-telemetry // v2.6</span>
+                    </div>
+                    <span className="text-[10px] bg-green-950 text-green-400 border border-green-700 px-2 py-0.5 rounded font-bold uppercase">● LIVE</span>
+                  </div>
+                  <div className="p-5 space-y-4 font-mono text-xs">
+                    <div className="grid grid-cols-2 gap-3">
+                      <div className="bg-[#121217] p-3 border border-[#272730]">
+                        <div className="text-gray-400 text-[10px] uppercase font-bold">AI Agent Workflows</div>
+                        <div className="font-tech text-2xl text-yellow-400 mt-1">2.4M Ops</div>
+                        <div className="text-[10px] text-green-400 font-bold">↑ 99.98% Success Rate</div>
+                      </div>
+                      <div className="bg-[#121217] p-3 border border-[#272730]">
+                        <div className="text-gray-400 text-[10px] uppercase font-bold">Global Ad Spend Managed</div>
+                        <div className="font-tech text-2xl text-white mt-1">$6.8M+</div>
+                        <div className="text-[10px] text-yellow-400 font-bold">● 4.2x Avg ROAS</div>
+                      </div>
+                    </div>
+                    <div className="bg-[#121217] p-3.5 border border-[#272730] space-y-2">
+                      <div className="flex justify-between items-center text-[11px] font-bold">
+                        <span className="text-gray-300">RAG Vector Query Latency</span>
+                        <span className="text-green-400">84ms (Sub-100ms)</span>
+                      </div>
+                      <div className="w-full bg-gray-800 h-2 rounded overflow-hidden">
+                        <div className="bg-green-500 h-full w-[94%]" />
+                      </div>
+                      <div className="flex justify-between items-center text-[11px] font-bold pt-1">
+                        <span className="text-gray-300">AWS Cloud Server Uptime</span>
+                        <span className="text-yellow-400">99.99% Tier-1 SLA</span>
+                      </div>
+                      <div className="w-full bg-gray-800 h-2 rounded overflow-hidden">
+                        <div className="bg-yellow-400 h-full w-[99%]" />
+                      </div>
+                    </div>
+                    <div className="pt-2">
+                      <div className="text-gray-400 text-[10px] uppercase font-bold mb-2 tracking-wider">Core Engineering &amp; Growth Stack</div>
+                      <div className="flex flex-wrap gap-1.5 font-sans">
+                        <span className="bg-red-950/80 text-red-300 border border-red-800 text-[10px] font-bold px-2 py-0.5">OPENAI / ANTHROPIC</span>
+                        <span className="bg-blue-950/80 text-blue-300 border border-blue-800 text-[10px] font-bold px-2 py-0.5">REACT / NEXT.JS</span>
+                        <span className="bg-purple-950/80 text-purple-300 border border-purple-800 text-[10px] font-bold px-2 py-0.5">PYTHON / RAG</span>
+                        <span className="bg-yellow-950/80 text-yellow-300 border border-yellow-800 text-[10px] font-bold px-2 py-0.5">AWS &amp; KUBERNETES</span>
+                        <span className="bg-green-950/80 text-green-300 border border-green-800 text-[10px] font-bold px-2 py-0.5">FLUTTER / MOBILE</span>
+                        <span className="bg-gray-800 text-gray-200 border border-gray-600 text-[10px] font-bold px-2 py-0.5">META &amp; GOOGLE PPC</span>
+                      </div>
+                    </div>
+                    <div className="p-3 bg-yellow-400 text-black border-2 border-black flex items-center justify-between font-sans">
+                      <div className="flex items-center gap-2 font-black text-xs uppercase tracking-wide">
+                        <i className="fa-solid fa-shield-halved text-red-600 text-sm" />
+                        <span>Enterprise Security &amp; NDA Ready</span>
+                      </div>
+                      <span className="text-[10px] font-extrabold bg-black text-white px-2 py-0.5">VERIFIED</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    function Ticker() {
+      const items = [
+        { icon: '⚡', label: 'AI AGENTS & WORKFLOWS' },
+        { icon: '★', label: 'RAG SYSTEMS & LLMS' },
+        { icon: '⚡', label: 'CRM & ERP ARCHITECTURE' },
+        { icon: '★', label: 'IOS & ANDROID APP DEV' },
+        { icon: '⚡', label: 'DEVOPS & CLOUD SERVICES' },
+        { icon: '★', label: 'CUSTOM SAAS PLATFORMS' },
+        { icon: '⚡', label: 'DIGITAL MARKETING' },
+        { icon: '★', label: 'WEB DEVELOPMENT' },
+        { icon: '⚡', label: 'PAID ADVERTISING' },
+        { icon: '★', label: 'INFLUENCER OUTREACH' },
+        { icon: '⚡', label: 'SEO MASTERY' },
+        { icon: '★', label: 'CELEBRITY ENDORSEMENTS' }
+      ];
+
+      return (
+        <div className="ticker-wrap py-3 select-none" role="marquee">
+          <div className="ticker-inner fc text-black" style={{ fontSize: '1.1rem', letterSpacing: '3px' }}>
+            {items.map((it, i) => (
+              <span key={`t1-${i}`} className="mx-8 flex items-center gap-2"><span>{it.icon}</span> {it.label}</span>
+            ))}
+            {items.map((it, i) => (
+              <span key={`t2-${i}`} className="mx-8 flex items-center gap-2"><span>{it.icon}</span> {it.label}</span>
+            ))}
+          </div>
+        </div>
+      );
+    }
+
+    function TechStack() {
+      const credentials = [
+        { icon: 'fa-brands fa-aws', title: 'AWS Cloud Architecture', sub: 'Kubernetes & Docker Scale' },
+        { icon: 'fa-solid fa-brain', title: 'OpenAI & Claude LLMs', sub: 'Custom RAG & Autonomous Agents' },
+        { icon: 'fa-brands fa-meta', title: 'Meta Business Partner', sub: 'Performance Marketing' },
+        { icon: 'fa-brands fa-google', title: 'Google Premier Ads', sub: 'PPC & Performance Max' },
+        { icon: 'fa-brands fa-react', title: 'Next.js & React Native', sub: 'Full-Stack Web & Mobile Apps' },
+        { icon: 'fa-solid fa-lock', title: 'Enterprise Security', sub: 'GDPR & SOC-2 Compliant' },
+      ];
+
+      return (
+        <section className="bg-black text-white py-12 border-b-3 border-black">
+          <div className="mx-auto max-w-7xl px-4 md:px-6">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8 border-b border-gray-800 pb-6">
+              <div>
+                <span className="text-yellow-400 font-tech text-xs tracking-widest uppercase">// ENTERPRISE CREDENTIALS &amp; TECHNOLOGY ECOSYSTEM</span>
+                <h2 className="text-white font-tech text-2xl sm:text-3xl mt-1 tracking-tight">BUILT WITH BATTLE-TESTED MODERN INFRASTRUCTURE</h2>
+              </div>
+              <div className="flex items-center gap-3 text-xs font-bold text-gray-300">
+                <span className="px-3 py-1 bg-zinc-900 border border-zinc-700">🇺🇸 North America</span>
+                <span className="px-3 py-1 bg-zinc-900 border border-zinc-700">🇬🇧 United Kingdom</span>
+                <span className="px-3 py-1 bg-zinc-900 border border-zinc-700">🇦🇪 UAE / Middle East</span>
+                <span className="px-3 py-1 bg-zinc-900 border border-zinc-700">🇮🇳 India</span>
+              </div>
+            </div>
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+              {credentials.map((cred, idx) => (
+                <div key={idx} className="bg-[#121217] border-2 border-[#252530] p-4 transition-colors">
+                  <div className="text-2xl text-yellow-400 mb-2"><i className={cred.icon} /></div>
+                  <p className="font-extrabold text-white text-xs leading-snug">{cred.title}</p>
+                  <p className="text-[10px] text-gray-400 font-semibold mt-1">{cred.sub}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    function About() {
+      return (
+        <section id="about" className="relative py-24 ht-dark text-white">
+          <div className="mx-auto max-w-7xl px-4 md:px-6 relative">
+            <div className="text-center mb-16">
+              <span className="tag fc text-xs inline-block mb-3 bg-yellow-400 text-black">The Placingnes Architecture</span>
+              <h2 className="font-tech text-white text-3xl sm:text-5xl md:text-6xl tracking-tight leading-none mt-2">
+                WHERE ELITE ENGINEERING<br />MEETS <span className="text-red-500 underline decoration-white decoration-4">UNSTOPPABLE GROWTH</span>
+              </h2>
+              <p className="text-gray-400 font-bold text-sm sm:text-base mt-4 max-w-2xl mx-auto">
+                Why hire a software shop that doesn't understand marketing, or a marketing agency that can't write code? Placingnes unifies both disciplines into a single high-velocity execution pod.
+              </p>
+            </div>
+            <div className="grid lg:grid-cols-12 gap-8 items-stretch">
+              <div className="lg:col-span-7 bg-[#121217] border-3 border-[#2A2A35] p-8 md:p-10 shadow-[6px_6px_0_#000] flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center gap-2 mb-6">
+                    <span className="w-3 h-3 rounded-full bg-red-600" />
+                    <span className="font-tech text-xs tracking-widest text-gray-400 uppercase">HEADQUARTERED IN MUMBAI · OPERATING GLOBALLY</span>
+                  </div>
+                  <h3 className="font-tech text-2xl sm:text-3xl text-white mb-4 leading-tight">
+                    BUILT FOR FOUNDERS &amp; ENTERPRISES WHO VALUE SPEED, CRAFT &amp; MEASURABLE ROI
+                  </h3>
+                  <p className="text-gray-300 font-medium text-sm md:text-base leading-relaxed mb-5">
+                    Placingnes is a full-service technology engineering and digital growth agency. We architect autonomous AI agents, multi-tenant SaaS products, mission-critical CRM/ERP integrations, and mobile applications — while concurrently running multi-million dollar performance marketing engines across global digital channels.
+                  </p>
+                  <p className="text-gray-400 text-sm leading-relaxed mb-8">
+                    Whether you are a startup in Silicon Valley, a scale-up in London, or an established enterprise in Mumbai or Dubai, we integrate seamlessly with your leadership team as a high-velocity execution partner.
+                  </p>
+                  <div className="grid sm:grid-cols-2 gap-3 pt-6 border-t border-gray-800 text-xs font-bold text-gray-200">
+                    <div className="flex items-center gap-2"><i className="fa-solid fa-check text-green-400" /><span>100% Code &amp; IP Ownership</span></div>
+                    <div className="flex items-center gap-2"><i className="fa-solid fa-check text-green-400" /><span>Comprehensive Legal NDAs</span></div>
+                    <div className="flex items-center gap-2"><i className="fa-solid fa-check text-green-400" /><span>Synchronous US / UK / APAC Overlap</span></div>
+                    <div className="flex items-center gap-2"><i className="fa-solid fa-check text-green-400" /><span>Fixed Milestones &amp; Predictable SLAs</span></div>
+                  </div>
+                </div>
+                <div className="mt-8 pt-6 border-t-2 border-gray-800 flex flex-wrap gap-4">
+                  <a href="#contact" className="btn btn-red text-xs py-3 px-6">Schedule Architecture Consultation</a>
+                  <a href="#services" className="btn btn-yellow text-xs py-3 px-6">Explore Full Capabilities</a>
+                </div>
+              </div>
+              <div className="lg:col-span-5 grid grid-cols-2 gap-4">
+                <div className="panel panel-red p-6 text-center flex flex-col justify-center">
+                  <p className="font-tech text-4xl sm:text-5xl text-white leading-none">$42M+</p>
+                  <p className="font-tech text-lg text-white mt-2">Client ARR</p>
+                  <p className="text-[11px] font-bold text-white/80 mt-1 uppercase">Generated for clients</p>
+                </div>
+                <div className="panel panel-yellow p-6 text-center flex flex-col justify-center">
+                  <p className="font-tech text-4xl sm:text-5xl text-black leading-none">95%</p>
+                  <p className="font-tech text-lg mt-2">Retention</p>
+                  <p className="text-[11px] font-bold text-black/80 mt-1 uppercase">Long-term partnerships</p>
+                </div>
+                <div className="panel bg-[#16161D] border-3 border-[#2A2A35] text-white p-6 text-center flex flex-col justify-center">
+                  <p className="font-tech text-4xl sm:text-5xl text-yellow-400 leading-none">4.2x</p>
+                  <p className="font-tech text-lg text-white mt-2">Avg ROAS</p>
+                  <p className="text-[11px] font-bold text-gray-400 mt-1 uppercase">Across paid media</p>
+                </div>
+                <div className="panel bg-white text-black p-6 text-center flex flex-col justify-center">
+                  <p className="font-tech text-4xl sm:text-5xl text-red-600 leading-none">24/7</p>
+                  <p className="font-tech text-lg mt-2">Global SLA</p>
+                  <p className="text-[11px] font-bold text-gray-600 mt-1 uppercase">US, UK, Middle East</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    function Services() {
+      const [activeTab, setActiveTab] = useState('all');
+
+      const techServices = [
+        { vol: 'VOL.1', badge: 'AI CORE', icon: 'fa-solid fa-robot', iboxBg: 'var(--red)', iboxColor: '#ffffff', title: 'Autonomous AI Agents', desc: 'Multi-step autonomous AI agents integrating with your internal APIs, databases, and CRMs. Capable of qualifying enterprise leads, processing documentation, and automating complex workflows 24/7.', deliverables: ['Custom Tool-Calling Agents', 'LangChain / LlamaIndex Integration', 'Human-in-the-Loop Safeguards'] },
+        { vol: 'VOL.2', badge: 'ENTERPRISE AI', icon: 'fa-solid fa-brain', iboxBg: 'var(--yellow)', iboxColor: 'var(--black)', title: 'Enterprise RAG Systems', desc: 'Retrieval-Augmented Generation (RAG) querying your proprietary company knowledge bases with vector databases (Pinecone, Qdrant, pgvector) for sub-100ms answers with zero hallucinations.', deliverables: ['Hybrid Vector Search', 'Document Ingestion Pipelines', 'SOC-2 Data Security Controls'] },
+        { vol: 'VOL.3', badge: 'SALES ENGINE', icon: 'fa-solid fa-address-book', iboxBg: 'var(--black)', iboxColor: '#ffffff', title: 'Custom CRM Architectures', desc: 'End-to-end CRM solutions, custom automated pipelines, and integrations with Salesforce, HubSpot, and Zoho to turn enterprise leads into closed-won contracts.', deliverables: ['Lead Routing Automations', 'Custom Dashboards & Analytics', 'Bi-Directional ERP Sync'] },
+        { vol: 'VOL.4', badge: 'OPS ARCHITECTURE', icon: 'fa-solid fa-network-wired', iboxBg: 'var(--red)', iboxColor: '#ffffff', title: 'Enterprise ERP Systems', desc: 'Mission-critical Enterprise Resource Planning platforms unifying finance, supply chain, inventory, HR, and operations into a real-time command dashboard.', deliverables: ['Real-Time Inventory & Finance Sync', 'Role-Based Access Control (RBAC)', 'Audit Logging & Compliance'] },
+        { vol: 'VOL.5', badge: 'SCALABLE CLOUD', icon: 'fa-solid fa-cloud', iboxBg: 'var(--yellow)', iboxColor: 'var(--black)', title: 'Custom SaaS Platforms', desc: 'End-to-end multi-tenant SaaS development from initial architecture to scale. Includes automated Stripe/billing subscriptions, tenant isolation, and cloud microservices.', deliverables: ['Multi-Tenant Database Design', 'Stripe Billing & Subscriptions', 'REST & GraphQL APIs'] },
+        { vol: 'VOL.6', badge: 'MOBILE DEV', icon: 'fa-solid fa-mobile-screen-button', iboxBg: 'var(--black)', iboxColor: '#ffffff', title: 'iOS & Android Applications', desc: 'Silky-smooth native and cross-platform (Flutter & React Native) mobile applications engineered for fast performance, offline data sync, and App Store dominance.', deliverables: ['Native iOS & Android', 'Flutter / React Native', 'App Store / Play Store Deployment'] },
+        { vol: 'VOL.7', badge: 'INFRASTRUCTURE', icon: 'fa-solid fa-server', iboxBg: 'var(--red)', iboxColor: '#ffffff', title: 'DevOps & Cloud Architecture', desc: 'Production cloud architecture on AWS, Google Cloud, and Azure. Containerization with Docker & Kubernetes, zero-downtime CI/CD automation, and 99.99% uptime.', deliverables: ['Kubernetes & Docker Clusters', 'Terraform Infrastructure as Code', 'Automated Disaster Recovery'] },
+        { vol: 'VOL.8', badge: 'WEB PLATFORMS', icon: 'fa-solid fa-code', iboxBg: 'var(--yellow)', iboxColor: 'var(--black)', title: 'Full-Stack Web Engineering', desc: 'Lightning-fast web applications built on Next.js, React, Node.js, and TypeScript. Engineered for Core Web Vitals, enterprise scalability, and maximum conversion.', deliverables: ['Next.js SSR & Server Components', 'Headless CMS Architecture', 'Enterprise SEO & Speed Tuning'] }
+      ];
+
+      const growthServices = [
+        { vol: 'VOL.9', badge: 'PERFORMANCE', icon: 'fa-solid fa-bullhorn', iboxBg: 'var(--red)', iboxColor: '#ffffff', title: 'Paid Media (Meta & Google Ads)', desc: 'Performance marketing across Meta, Google Search, YouTube, and LinkedIn. A/B tested copy, creative, and bidding models that generate 3x to 5x verified ROAS.', deliverables: ['Omnichannel Prospecting & Retargeting', 'Custom Conversions API Setup', 'Weekly Attribution Reports'] },
+        { vol: 'VOL.10', badge: 'SEO MASTERY', icon: 'fa-solid fa-magnifying-glass-chart', iboxBg: 'var(--yellow)', iboxColor: 'var(--black)', title: 'Webspace Optimization & SEO', desc: 'Technical SEO audits, semantic search optimization, backlink strategies, and programmatic topic clusters designed to dominate global organic rankings on Google search.', deliverables: ['Schema & Semantic Topic Clusters', 'Technical Performance Tuning', 'International Multi-Region SEO'] },
+        { vol: 'VOL.11', badge: 'STAR POWER', icon: 'fa-solid fa-crown', iboxBg: 'var(--black)', iboxColor: '#ffffff', title: 'Celebrity & Influencer Alliances', desc: 'High-profile celebrity endorsements and vetted tier-1 creator alignments. We negotiate, contract, and execute activations that put your brand in front of millions of buyers.', deliverables: ['Tier-1 Celebrity Endorsements', 'Creator Performance Contracts', 'Cross-Platform Amplification'] },
+        { vol: 'VOL.12', badge: 'CINEMATIC STUDIO', icon: 'fa-solid fa-film', iboxBg: 'var(--red)', iboxColor: '#ffffff', title: 'High-Conversion Video & Ads', desc: 'Cinema-grade video commercials, 3D product animations, and short-form Reels crafted to stop the scroll and turn viewers into immediate buyers.', deliverables: ['Commercial Directing & Filming', '3D Motion Graphics & CGI', 'Direct-Response UGC Frameworks'] },
+        { vol: 'VOL.13', badge: 'BRAND ARCHITECTURE', icon: 'fa-solid fa-palette', iboxBg: 'var(--yellow)', iboxColor: 'var(--black)', title: 'Brand Identity & Positioning', desc: 'Corporate identity systems, typographic hierarchies, color science, and comprehensive design tokens that establish category leadership globally.', deliverables: ['Corporate Visual Identity Guidelines', 'Digital Design Tokens & Component Kits', 'Messaging & Brand Positioning Playbooks'] },
+        { vol: 'VOL.14', badge: 'VIRAL REACH', icon: 'fa-brands fa-instagram', iboxBg: 'var(--black)', iboxColor: '#ffffff', title: 'Social Media Dominance', desc: 'Native content distribution and community architecture across LinkedIn, Instagram, X (Twitter), and YouTube. Building real organic authority and loyal followers.', deliverables: ['Daily Multichannel Publishing', 'Community Moderation & Engagement', 'Executive Personal Branding'] },
+        { vol: 'VOL.15', badge: 'EXPERIENTIAL', icon: 'fa-solid fa-calendar-check', iboxBg: 'var(--red)', iboxColor: '#ffffff', title: 'Global Event Management', desc: 'End-to-end corporate summit production, high-stakes product launches, and experiential VIP activations executed with military precision in Mumbai, Dubai, and worldwide.', deliverables: ['Corporate Product Launches', 'VIP Private Networking Summits', 'Hybrid Virtual & In-Person Systems'] },
+        { vol: 'VOL.16', badge: 'CONVERSION OPS', icon: 'fa-solid fa-chart-line', iboxBg: 'var(--yellow)', iboxColor: 'var(--black)', title: 'Funnel Optimization & CRO', desc: 'Scientific A/B testing of checkout funnels, landing pages, and lead intake sequences to maximize conversion rates and reduce customer acquisition costs (CAC).', deliverables: ['Landing Page A/B Testing', 'Heatmap & Dropoff Telemetry', 'Frictionless Checkout Redesigns'] }
+      ];
+
+      const displayedServices = 
+        activeTab === 'tech' ? techServices :
+        activeTab === 'growth' ? growthServices :
+        [...techServices, ...growthServices];
+
+      return (
+        <section id="services" className="relative py-24 bg-[#FAFAFA]">
+          <div className="mx-auto max-w-7xl px-4 md:px-6">
+            <div className="text-center mb-12">
+              <span className="tag tag-red mb-3">Full-Spectrum Enterprise Stack</span>
+              <h2 className="font-tech text-4xl sm:text-6xl text-black tracking-tight leading-none mt-2">
+                CAPABILITIES THAT SCALE <span className="bg-yellow-300 px-2 py-0.5 border-2 border-black">GLOBAL ENTERPRISES</span>
+              </h2>
+              <p className="text-gray-700 font-bold text-sm sm:text-base mt-4 max-w-3xl mx-auto">
+                From autonomous AI agents and cloud infrastructure to multi-million dollar performance campaigns, we provide the complete dual-engine architecture high-growth international businesses need.
+              </p>
+              <div className="mt-8 flex flex-wrap justify-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('all')}
+                  className={`btn text-xs py-3 px-6 cursor-pointer ${activeTab === 'all' ? 'bg-black text-white shadow-[4px_4px_0_#E21818]' : 'bg-white text-black'}`}
+                >
+                  All Capabilities (16 Volumes)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('tech')}
+                  className={`btn text-xs py-3 px-6 cursor-pointer ${activeTab === 'tech' ? 'bg-red-600 text-white shadow-[4px_4px_0_#080808]' : 'bg-white text-black'}`}
+                >
+                  <i className="fa-solid fa-code mr-1.5" /> Pillar 1: AI &amp; Software Engineering
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('growth')}
+                  className={`btn text-xs py-3 px-6 cursor-pointer ${activeTab === 'growth' ? 'bg-yellow-400 text-black shadow-[4px_4px_0_#080808]' : 'bg-white text-black'}`}
+                >
+                  <i className="fa-solid fa-chart-line mr-1.5" /> Pillar 2: Performance Marketing &amp; Growth
+                </button>
+              </div>
+            </div>
+
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 items-stretch">
+              {displayedServices.map((srv, idx) => (
+                <article key={idx} className="panel bg-white p-6 flex flex-col justify-between hover:translate-y-[-4px] transition-all">
+                  <div>
+                    <div className="flex items-center justify-between mb-4">
+                      <div className="ibox w-11 h-11" style={{ background: srv.iboxBg, color: srv.iboxColor }}>
+                        <i className={`${srv.icon} text-lg`} />
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <span className="text-[10px] font-black uppercase tracking-wider bg-gray-100 text-gray-800 px-2 py-0.5 border border-gray-400">{srv.badge}</span>
+                        <span className="font-tech text-xs text-red-600">{srv.vol}</span>
+                      </div>
+                    </div>
+                    <h3 className="font-tech text-xl text-black mb-2 leading-tight">{srv.title}</h3>
+                    <p className="font-medium text-xs text-gray-700 leading-relaxed mb-4">{srv.desc}</p>
+                  </div>
+                  <div className="pt-3 border-t-2 border-dashed border-gray-200 mt-auto">
+                    <p className="text-[10px] font-extrabold uppercase text-gray-500 mb-1.5 tracking-wider">Key Deliverables:</p>
+                    <ul className="space-y-1 text-[11px] font-bold text-black">
+                      {srv.deliverables.map((item, dIdx) => (
+                        <li key={dIdx} className="flex items-center gap-1.5">
+                          <span className="text-red-600 text-[10px]">▸</span>
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    function Process() {
+      const steps = [
+        { num: '01', title: 'Architecture & Discovery', desc: 'Comprehensive technical audit, threat modeling, audience telemetry, and milestone scoping to establish a bulletproof execution roadmap.' },
+        { num: '02', title: 'System Blueprinting', desc: 'Designing multi-tenant schemas, vector database topologies, API contracts, and full-funnel media plans tailored to international scale.' },
+        { num: '03', title: 'High-Velocity Sprints', desc: 'Deploying senior engineering pods, continuous CI/CD integration, and high-ROAS campaign testing with daily timezone-aligned standups.' },
+        { num: '04', title: 'Telemetry & Scaling', desc: 'Real-time telemetry monitoring, automated CRO iteration, model evaluation, and scaling ad budgets to compound monthly ARR.' }
+      ];
+
+      return (
+        <section id="process" className="relative py-24 bg-white border-t-3 border-b-3 border-black">
+          <div className="mx-auto max-w-7xl px-4 md:px-6">
+            <div className="text-center mb-16">
+              <span className="tag tag-yellow mb-3">Enterprise Methodology</span>
+              <h2 className="font-tech text-4xl sm:text-6xl text-black tracking-tight leading-none mt-2">
+                FOUR STEPS TO <span className="text-red-600 underline decoration-black decoration-4">GLOBAL DOMINANCE</span>
+              </h2>
+              <p className="text-gray-700 font-bold text-sm sm:text-base mt-4 max-w-2xl mx-auto">
+                A disciplined engineering and growth framework refined across 150+ worldwide deployments.
+              </p>
+            </div>
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {steps.map((st, i) => (
+                <div key={i} className="panel bg-white p-7 border-3 border-black">
+                  <p className="step-n text-red-600 font-tech text-4xl mb-2">{st.num}</p>
+                  <h3 className="font-tech text-xl mb-2">{st.title}</h3>
+                  <p className="font-medium text-xs text-gray-700 leading-relaxed">{st.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    function WhyUs() {
+      const pillars = [
+        { icon: 'fa-solid fa-code-branch', title: '100% IP & Code Ownership', desc: 'Complete intellectual property rights transferred upon delivery. Full source code access, clean GitHub repositories, Dockerized containers, and zero vendor lock-in.', tag: 'LEGAL GUARANTEE', bg: 'var(--yellow)' },
+        { icon: 'fa-solid fa-clock', title: 'Global Timezone Overlap', desc: 'Synchronous daily overlap across US (EST/PST), UK (GMT), Middle East, and APAC. Live Slack/Teams collaboration, daily standups, and sprint demos.', tag: '24/7 SUPPORT', bg: 'var(--red)' },
+        { icon: 'fa-solid fa-shield-halved', title: 'Bank-Grade Security & NDAs', desc: 'Strict non-disclosure agreements, encrypted data storage, least-privilege API access, and architecture aligned with SOC-2 and GDPR compliance standards.', tag: 'ENTERPRISE SECURITY', bg: 'var(--black)' },
+        { icon: 'fa-solid fa-users-gear', title: 'Dedicated Senior Pods', desc: 'Direct access to senior AI architects, full-stack engineers, and vetted media buyers. No junior outsourcing, no communication telephone game.', tag: 'ELITE TALENT', bg: 'var(--yellow)' },
+        { icon: 'fa-solid fa-chart-pie', title: 'Revenue & Metric Bound', desc: 'Every technical sprint and ad dollar is mapped directly to pipeline generated, CAC reduction, and verifiable ARR scale. We build to grow your bottom line.', tag: 'ROI DRIVEN', bg: 'var(--red)' },
+        { icon: 'fa-solid fa-handshake-simple', title: 'Predictable Sprint SLAs', desc: 'Sprint-based milestone schedules with zero scope creep. Transparent Jira/Linear task boards, clear acceptance criteria, and on-time delivery guarantees.', tag: 'PRECISION', bg: 'var(--black)' }
+      ];
+
+      return (
+        <section id="why-us" className="relative py-24 bg-[#FAFAFA] border-t-3 border-black">
+          <div className="mx-auto max-w-7xl px-4 md:px-6">
+            <div className="text-center mb-16">
+              <span className="tag tag-black mb-3">The Placingnes Advantage</span>
+              <h2 className="font-tech text-4xl sm:text-6xl text-black tracking-tight leading-none mt-2">
+                WHY INTERNATIONAL TEAMS <span className="bg-yellow-300 px-2 py-0.5 border-2 border-black">TRUST US</span>
+              </h2>
+              <p className="text-gray-700 font-bold text-sm sm:text-base mt-4 max-w-2xl mx-auto">
+                We operate as an extension of your executive team — combining enterprise engineering rigor with startup speed.
+              </p>
+            </div>
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {pillars.map((item, idx) => (
+                <div key={idx} className="panel bg-white p-7 flex flex-col justify-between hover:translate-y-[-3px] transition-all">
+                  <div>
+                    <div className="flex items-center justify-between mb-4">
+                      <div className="ibox w-12 h-12" style={{ background: item.bg, color: item.bg === 'var(--yellow)' ? 'black' : 'white' }}>
+                        <i className={`${item.icon} text-lg`} />
+                      </div>
+                      <span className="text-[10px] font-black uppercase tracking-wider bg-gray-100 text-gray-800 px-2.5 py-1 border border-gray-400">{item.tag}</span>
+                    </div>
+                    <h3 className="font-tech text-xl text-black mb-2.5 leading-tight">{item.title}</h3>
+                    <p className="text-xs font-medium text-gray-700 leading-relaxed">{item.desc}</p>
+                  </div>
+                  <div className="pt-4 border-t border-gray-200 mt-5 flex items-center gap-2 text-[11px] font-bold text-gray-900">
+                    <i className="fa-solid fa-circle-check text-green-600" />
+                    <span>Verified Contract SLA</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    function Portfolio() {
+      const caseStudies = [
+        {
+          client: 'Global D2C E-Commerce · US & UK Markets',
+          title: 'Scaled from $210K to $780K Monthly GMV in 6 Months',
+          desc: 'Re-engineered the digital storefront using Next.js for sub-second speeds and deployed full-funnel Meta & Google Performance Max campaigns with server-side CAPI tracking, holding a 3.8x blended ROAS at scale.',
+          metrics: [{ label: 'Revenue Lift', val: '+271%' }, { label: 'Blended ROAS', val: '3.8x' }, { label: 'Core Web Vitals', val: '99/100' }],
+          tags: ['NEXT.JS / REACT', 'META ADS', 'GOOGLE PMAX', 'INTERNATIONAL CRO'],
+          bgClass: 'panel-red text-white'
+        },
+        {
+          client: 'Series A FinTech / SaaS Platform · San Francisco & London',
+          title: 'Autonomous AI Agent & Enterprise RAG Pipeline',
+          desc: 'Architected a private RAG platform querying financial compliance documentation with sub-100ms vector search, paired with targeted LinkedIn thought-leadership campaigns to generate 340+ qualified enterprise demos.',
+          metrics: [{ label: 'Triage Time Saved', val: '84%' }, { label: 'Enterprise Leads', val: '340+' }, { label: 'CPL Reduction', val: '-46%' }],
+          tags: ['AI AGENTS', 'RAG ARCHITECTURE', 'LINKEDIN ADS', 'SOC-2 COMPLIANCE'],
+          bgClass: 'panel-saas text-white'
+        },
+        {
+          client: 'Multi-Location Hospitality & Retail · 80+ Outlets',
+          title: 'Unified ERP & Mobile App Ecosystem with Viral Social Scale',
+          desc: 'Built an integrated Flutter iOS/Android app and backend inventory ERP connected to an omnichannel loyalty system. Amplified brand visibility with viral Reels that grew active users to over 450,000.',
+          metrics: [{ label: 'Active App Users', val: '450K+' }, { label: 'Repeat Retention', val: '+32%' }, { label: 'Reels Reach', val: '12.4M' }],
+          tags: ['FLUTTER / MOBILE', 'CUSTOM ERP', 'REELS STUDIO', 'INFLUENCER NETWORK'],
+          bgClass: 'panel-insta text-white'
+        },
+        {
+          client: 'Luxury Real Estate & Hospitality Developer',
+          title: '$18.4M in High-Ticket Property Bookings in 8 Months',
+          desc: 'Deployed high-intent Google Search, YouTube video ads, and a custom CRM lead-routing engine that automatically enriched leads and triggered WhatsApp follow-up sequences for instant private showings.',
+          metrics: [{ label: 'Booked Sales', val: '$18.4M' }, { label: 'Site Visits', val: '310+' }, { label: 'Qualified CPL', val: '-42%' }],
+          tags: ['GOOGLE PERFORMANCE', 'CRM AUTOMATION', 'VIDEO ADS', 'HIGH-TICKET FUNNELS'],
+          bgClass: 'bg-white text-black'
+        }
+      ];
+
+      return (
+        <section id="portfolio" className="relative py-24 ht-dark text-white border-t-3 border-b-3 border-black">
+          <div className="mx-auto max-w-7xl px-4 md:px-6 relative">
+            <div className="text-center mb-16">
+              <span className="tag fc text-xs inline-block mb-3 bg-yellow-400 text-black">Verified Global Track Record</span>
+              <h2 className="font-tech text-white text-3xl sm:text-5xl md:text-6xl tracking-tight leading-none mt-2">
+                PROVEN ENTERPRISE IMPACT &amp; <span className="text-red-500 underline decoration-white decoration-4">QUANTIFIED ROI</span>
+              </h2>
+              <p className="text-gray-400 font-bold text-sm sm:text-base mt-4 max-w-2xl mx-auto">
+                Real outcomes delivered for scale-ups and enterprises across North America, Europe, the Middle East, and APAC.
+              </p>
+            </div>
+            <div className="comic-grid shadow-[8px_8px_0_#080808]">
+              {caseStudies.map((cs, idx) => (
+                <div key={idx} className={`${cs.bgClass} p-8 md:p-10 flex flex-col justify-between`}>
+                  <div>
+                    <span className="text-[11px] font-black uppercase tracking-wider bg-black/40 text-white px-2.5 py-1 border border-white/20 inline-block mb-4">{cs.client}</span>
+                    <h3 className="font-tech text-2xl sm:text-3xl mt-1 mb-4 leading-tight">{cs.title}</h3>
+                    <p className="text-sm font-medium leading-relaxed opacity-90 mb-6">{cs.desc}</p>
+                    <div className="grid grid-cols-3 gap-2 py-4 border-t border-b border-white/20 mb-6">
+                      {cs.metrics.map((m, mIdx) => (
+                        <div key={mIdx} className="text-center">
+                          <p className="font-tech text-2xl sm:text-3xl leading-none">{m.val}</p>
+                          <p className="text-[10px] font-bold uppercase tracking-wider mt-1 opacity-80">{m.label}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                  <div className="flex flex-wrap gap-1.5 pt-2">
+                    {cs.tags.map((tag, tIdx) => (
+                      <span key={tIdx} className="font-extrabold text-[10px] px-2.5 py-1 border border-current opacity-85 tracking-wider">{tag}</span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    function Testimonials() {
+      const reviews = [
+        { stars: 5, quote: '"Placingnes solved what two previous agencies couldn\'t. They architected our autonomous AI compliance pipeline and completely restructured our paid acquisition funnels. We hit a 4.1x ROAS within 90 days. Exceptional technical discipline."', name: 'Marcus Vance', role: 'VP Growth & Tech, FinScale Global', location: 'San Francisco & London', initials: 'MV', iboxBg: 'var(--yellow)', iboxColor: 'var(--black)' },
+        { stars: 5, quote: '"The velocity and engineering craft are world-class. Their team built our Next.js web application, integrated complex custom APIs, and scaled our global Meta ad spend without a hitch. Truly an indispensable technical and growth partner."', name: 'Elena Rostova', role: 'Chief Marketing Officer, Lumina D2C', location: 'New York & Milan', initials: 'ER', iboxBg: 'var(--red)', iboxColor: '#ffffff' },
+        { stars: 5, quote: '"From our custom ERP mobile ecosystem to our high-ticket property acquisition campaigns, Placingnes generated over $18M in attributable transaction value. Responsive across international time zones, uncompromising on security, and focused on pure ROI."', name: 'Vikramaditya Singhania', role: 'Founder & CEO, Apex Group', location: 'Dubai & Mumbai', initials: 'VS', iboxBg: 'var(--black)', iboxColor: '#ffffff' }
+      ];
+
+      return (
+        <section id="testimonials" className="relative py-24 bg-white">
+          <div className="mx-auto max-w-7xl px-4 md:px-6">
+            <div className="text-center mb-16">
+              <span className="tag tag-red mb-3">Verified Global Endorsements</span>
+              <h2 className="font-tech text-4xl sm:text-6xl text-black tracking-tight leading-none mt-2">
+                TRUSTED BY <span className="text-red-600 underline decoration-black decoration-4">VENTURE-BACKED FOUNDERS</span> &amp; ENTERPRISE LEADERS
+              </h2>
+            </div>
+            <div className="grid gap-8 lg:grid-cols-3">
+              {reviews.map((rev, idx) => (
+                <figure key={idx} className="panel bg-white p-8 flex flex-col justify-between shadow-[5px_5px_0_#080808]">
+                  <div>
+                    <div className="flex items-center justify-between mb-5">
+                      <div className="flex gap-1 text-yellow-400 text-lg">
+                        {[...Array(rev.stars)].map((_, i) => <i key={i} className="fa-solid fa-star drop-shadow-[1px_1px_0_#000]" />)}
+                      </div>
+                      <span className="text-[10px] font-black uppercase tracking-wider bg-green-100 text-green-800 border border-green-500 px-2 py-0.5">✓ Verified Client</span>
+                    </div>
+                    <blockquote className="font-semibold text-sm leading-relaxed text-gray-800 mb-6">{rev.quote}</blockquote>
+                  </div>
+                  <figcaption className="flex items-center gap-4 border-t-2 border-black pt-5 mt-auto">
+                    <div className="ibox font-tech text-lg" style={{ background: rev.iboxBg, color: rev.iboxColor, width: '46px', height: '46px' }}>{rev.initials}</div>
+                    <div>
+                      <p className="font-tech text-lg text-black leading-none">{rev.name}</p>
+                      <p className="font-bold text-xs text-red-600 mt-0.5">{rev.role}</p>
+                      <p className="text-[11px] font-semibold text-gray-500">📍 {rev.location}</p>
+                    </div>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    function Pricing() {
+      return (
+        <section id="pricing" className="relative py-24 bg-white border-t-3 border-b-3 border-black">
+          <div className="mx-auto max-w-7xl px-4 md:px-6">
+            <div className="text-center mb-16">
+              <span className="tag tag-red mb-3">Transparent Engagement Models</span>
+              <h2 className="font-tech text-4xl sm:text-6xl text-black tracking-tight leading-none mt-2">
+                PREDICTABLE TIERS FOR <span className="bg-yellow-300 px-2 py-0.5 border-2 border-black">SERIOUS SCALE</span>
+              </h2>
+            </div>
+            <div className="grid gap-8 lg:grid-cols-3 lg:items-end">
+              <div className="panel bg-white p-8 flex flex-col justify-between">
+                <div>
+                  <div className="flex justify-between items-center mb-4">
+                    <span className="text-xs font-black uppercase tracking-wider bg-gray-100 px-2.5 py-1 border border-black">ACCELERATOR</span>
+                    <span className="text-xs font-bold text-gray-500">For Startups</span>
+                  </div>
+                  <h3 className="font-tech text-3xl text-black">Growth &amp; AI Pod</h3>
+                  <p className="text-xs font-semibold text-gray-600 mt-2 mb-6">For ambitious brands looking to deploy AI automation and scale acquisition.</p>
+                  <div className="border-t-2 border-b-2 border-black py-4 mb-6">
+                    <p className="font-tech text-3xl text-red-600 leading-none">Custom Sprint</p>
+                    <p className="text-[11px] font-extrabold uppercase text-gray-500 mt-1">Tailored to your roadmap &amp; KPIs</p>
+                  </div>
+                  <ul className="space-y-3.5 text-xs font-bold text-gray-800 mb-8">
+                    <li className="flex items-start gap-2.5"><i className="fa-solid fa-circle-check text-green-600 mt-0.5 text-sm" /><span>Dedicated Full-Stack Developer + Media Buyer</span></li>
+                    <li className="flex items-start gap-2.5"><i className="fa-solid fa-circle-check text-green-600 mt-0.5 text-sm" /><span>Custom AI Workflow &amp; CRM Pipeline Setup</span></li>
+                    <li className="flex items-start gap-2.5"><i className="fa-solid fa-circle-check text-green-600 mt-0.5 text-sm" /><span>Meta &amp; Google Ads Campaign Management</span></li>
+                    <li className="flex items-start gap-2.5"><i className="fa-solid fa-circle-check text-green-600 mt-0.5 text-sm" /><span>100% IP &amp; Code Ownership Guarantee</span></li>
+                  </ul>
+                </div>
+                <a href="#contact" className="btn btn-outline w-full text-center block text-xs py-3.5">Discuss Growth Pod</a>
+              </div>
+
+              <div className="panel bg-black text-white p-8 md:p-9 z-10 relative shadow-[8px_8px_0_#E21818]">
+                <div className="tag tag-yellow absolute -top-4 left-1/2 -translate-x-1/2 whitespace-nowrap text-[11px] font-black">
+                  ⭐ MOST POPULAR FOR ENTERPRISE SCALE
+                </div>
+                <div className="flex justify-between items-center mb-4 mt-2">
+                  <span className="text-xs font-black uppercase tracking-wider bg-red-600 text-white px-2.5 py-1">FULL-STACK SCALE</span>
+                  <span className="text-xs font-bold text-yellow-400">Series A - Enterprise</span>
+                </div>
+                <h3 className="font-tech text-3xl sm:text-4xl text-white">Engineering &amp; Growth Core</h3>
+                <p className="text-xs font-medium text-gray-300 mt-2 mb-6">Complete dual-engine: enterprise software development paired with aggressive international growth.</p>
+                <div className="border-t-2 border-b-2 border-gray-700 py-4 mb-6">
+                  <p className="font-tech text-3xl sm:text-4xl text-yellow-400 leading-none">Enterprise Retainer</p>
+                  <p className="text-[11px] font-bold uppercase text-gray-400 mt-1">Fixed monthly or milestone schedule</p>
+                </div>
+                <ul className="space-y-3.5 text-xs font-semibold text-gray-200 mb-8">
+                  <li className="flex items-start gap-2.5"><i className="fa-solid fa-bolt text-yellow-400 mt-0.5 text-sm" /><span>Custom SaaS, ERP Architecture, or Mobile App</span></li>
+                  <li className="flex items-start gap-2.5"><i className="fa-solid fa-bolt text-yellow-400 mt-0.5 text-sm" /><span>Autonomous AI Agents &amp; Enterprise RAG</span></li>
+                  <li className="flex items-start gap-2.5"><i className="fa-solid fa-bolt text-yellow-400 mt-0.5 text-sm" /><span>Omnichannel Paid Media (Meta, Google, YouTube)</span></li>
+                  <li className="flex items-start gap-2.5"><i className="fa-solid fa-bolt text-yellow-400 mt-0.5 text-sm" /><span>Synchronous Global Timezone Standups</span></li>
+                </ul>
+                <a href="#contact" className="btn btn-red w-full text-center block text-sm py-4 shadow-[4px_4px_0_#FFF]">Apply for Dedicated Pod</a>
+              </div>
+
+              <div className="panel bg-white p-8 flex flex-col justify-between">
+                <div>
+                  <div className="flex justify-between items-center mb-4">
+                    <span className="text-xs font-black uppercase tracking-wider bg-gray-100 px-2.5 py-1 border border-black">CATEGORY LEADER</span>
+                    <span className="text-xs font-bold text-gray-500">Global Conglomerates</span>
+                  </div>
+                  <h3 className="font-tech text-3xl text-black">Global Transformation</h3>
+                  <p className="text-xs font-semibold text-gray-600 mt-2 mb-6">White-glove technical &amp; growth architecture for multinational corporations.</p>
+                  <div className="border-t-2 border-b-2 border-black py-4 mb-6">
+                    <p className="font-tech text-3xl text-red-600 leading-none">Bespoke Partnership</p>
+                    <p className="text-[11px] font-extrabold uppercase text-gray-500 mt-1">Custom scope &amp; SLA commitments</p>
+                  </div>
+                  <ul className="space-y-3.5 text-xs font-bold text-gray-800 mb-8">
+                    <li className="flex items-start gap-2.5"><i className="fa-solid fa-star text-yellow-500 mt-0.5 text-sm" /><span>Enterprise Cloud &amp; Microservices Scale</span></li>
+                    <li className="flex items-start gap-2.5"><i className="fa-solid fa-star text-yellow-500 mt-0.5 text-sm" /><span>Proprietary AI Models &amp; Offline RAG</span></li>
+                    <li className="flex items-start gap-2.5"><i className="fa-solid fa-star text-yellow-500 mt-0.5 text-sm" /><span>A-List Celebrity Endorsements &amp; Global Fleets</span></li>
+                    <li className="flex items-start gap-2.5"><i className="fa-solid fa-star text-yellow-500 mt-0.5 text-sm" /><span>99.99% Uptime Guarantee</span></li>
+                  </ul>
+                </div>
+                <a href="#contact" className="btn btn-outline w-full text-center block text-xs py-3.5">Contact Enterprise Desk</a>
+              </div>
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    function Team() {
+      const coFounder = {
+        name: 'Rudravanshi Manyar',
+        role: 'Co-Founder',
+        displayRole: 'Co-Founder & Technology Director',
+        badge: 'EXECUTIVE LEADERSHIP',
+        accentColor: '#FFD700',
+        primaryIcon: 'fa-solid fa-crown',
+        roleIcons: [
+          { icon: 'fa-solid fa-crown', label: 'Co-Founder' },
+          { icon: 'fa-solid fa-compass-drafting', label: 'Enterprise Architecture' },
+          { icon: 'fa-solid fa-chart-line', label: 'Global Strategy' },
+          { icon: 'fa-solid fa-shield-halved', label: 'IP & Security Governance' }
+        ],
+        bio: 'Directs overall technical vision, executive client relationships, and high-performance cross-border architecture for enterprise clients worldwide across US, UK, UAE & APAC.',
+        skillGroups: [
+          {
+            title: 'Executive & Systems Strategy',
+            skills: ['Enterprise Architecture', 'Multi-Tenant SaaS Scoping', 'SLA & Uptime Governance', 'Mutual NDA & IP Protection']
+          },
+          {
+            title: 'AI & Cloud Infrastructure',
+            skills: ['Autonomous AI Agent Workflows', 'Enterprise RAG Systems', 'Cloud Scalability (AWS/GCP)', 'Cross-Border Delivery Systems']
+          }
+        ]
+      };
+
+      const teamMembers = [
+        {
+          name: 'Parag Yadav',
+          role: 'Backend Developer - Team Lead',
+          displayRole: 'Backend Developer - Team Lead',
+          badge: 'BACKEND ARCHITECTURE & TEAM LEAD',
+          tagColor: 'bg-red-600 text-white border-black',
+          accentColor: '#E21818',
+          primaryIcon: 'fa-solid fa-server',
+          roleIcons: [
+            { icon: 'fa-solid fa-server', label: 'Backend Architecture' },
+            { icon: 'fa-solid fa-users-gear', label: 'Engineering Team Lead' },
+            { icon: 'fa-solid fa-database', label: 'Database Systems' },
+            { icon: 'fa-solid fa-network-wired', label: 'Distributed Systems' }
+          ],
+          bio: 'Leads our core backend engineering pod, architecting high-concurrency microservices, data pipelines, caching layers, and database schemas with 99.99% uptime guarantees.',
+          skillGroups: [
+            {
+              title: 'Core Backend & Frameworks',
+              skills: ['Node.js', 'Express.js', 'NestJS', 'Go (Golang)', 'Python (FastAPI)', 'REST & gRPC']
+            },
+            {
+              title: 'Databases & Distributed Systems',
+              skills: ['PostgreSQL', 'MySQL', 'Redis Caching', 'MongoDB', 'Apache Kafka', 'RabbitMQ']
+            },
+            {
+              title: 'DevOps & Leadership',
+              skills: ['Docker & Kubernetes', 'AWS (ECS, Lambda, RDS)', 'CI/CD Pipelines', 'Sprint Scoping & Code Reviews']
+            }
+          ]
+        },
+        {
+          name: 'Satyam Sawant',
+          role: 'Full Stack Developer',
+          displayRole: 'Full Stack Developer',
+          badge: 'FULL STACK ARCHITECTURE',
+          tagColor: 'bg-black text-yellow-400 border-black',
+          accentColor: '#080808',
+          primaryIcon: 'fa-solid fa-layer-group',
+          roleIcons: [
+            { icon: 'fa-solid fa-layer-group', label: 'Full Stack Systems' },
+            { icon: 'fa-solid fa-laptop-code', label: 'Frontend Architecture' },
+            { icon: 'fa-solid fa-code', label: 'API & Microservices' },
+            { icon: 'fa-solid fa-bolt', label: 'High-Performance UI' }
+          ],
+          bio: 'Engineers complete end-to-end full-stack web applications, architecting responsive frontend interfaces coupled with scalable backend microservices and real-time state engines.',
+          skillGroups: [
+            {
+              title: 'Frontend Engineering',
+              skills: ['React.js 18', 'Next.js (App Router)', 'TypeScript', 'Tailwind CSS', 'Redux Toolkit', 'Zustand']
+            },
+            {
+              title: 'Backend & APIs',
+              skills: ['Node.js', 'Express.js', 'RESTful APIs', 'GraphQL', 'WebSockets', 'JWT & OAuth 2.0']
+            },
+            {
+              title: 'Databases & Tooling',
+              skills: ['PostgreSQL', 'MongoDB', 'Redis', 'Prisma ORM', 'Docker', 'Vite & Jest Testing']
+            }
+          ]
+        },
+        {
+          name: 'Kunaal Singh',
+          role: 'App Developer',
+          displayRole: 'App Developer',
+          badge: 'MOBILE APP ENGINEERING',
+          tagColor: 'bg-blue-600 text-white border-black',
+          accentColor: '#2563EB',
+          primaryIcon: 'fa-solid fa-mobile-screen-button',
+          roleIcons: [
+            { icon: 'fa-solid fa-mobile-screen-button', label: 'Mobile App' },
+            { icon: 'fa-brands fa-apple', label: 'iOS Native' },
+            { icon: 'fa-brands fa-android', label: 'Android' },
+            { icon: 'fa-solid fa-cloud-arrow-up', label: 'App Store Deployments' }
+          ],
+          bio: 'Designs and builds 60 FPS mobile apps for iOS and Android, handling native bridge integrations, offline-first data sync, biometrics, and end-to-end app store submissions.',
+          skillGroups: [
+            {
+              title: 'Mobile Frameworks & Languages',
+              skills: ['React Native', 'Flutter', 'Swift (iOS)', 'Kotlin (Android)', 'Expo EAS']
+            },
+            {
+              title: 'Architecture & Native Modules',
+              skills: ['Redux / Context', 'Biometrics (FaceID)', 'Push Notifications (FCM/APNs)', 'Camera & Maps APIs']
+            },
+            {
+              title: 'Offline Storage & Deployment',
+              skills: ['SQLite', 'Realm DB', 'WatermelonDB', 'App Store Connect', 'Google Play Console', 'Fastlane']
+            }
+          ]
+        },
+        {
+          name: 'Vedant Sawant',
+          role: 'Full Stack Developer Intern',
+          displayRole: 'Full Stack Developer Intern',
+          badge: 'EMERGING FULL STACK TALENT',
+          tagColor: 'bg-emerald-600 text-white border-black',
+          accentColor: '#059669',
+          primaryIcon: 'fa-solid fa-rocket',
+          roleIcons: [
+            { icon: 'fa-solid fa-rocket', label: 'Intern / Sprint Agility' },
+            { icon: 'fa-solid fa-code-branch', label: 'Full Stack Workflows' },
+            { icon: 'fa-solid fa-bolt', label: 'Rapid Feature Delivery' },
+            { icon: 'fa-solid fa-bug', label: 'QA & Test Integration' }
+          ],
+          bio: 'Develops modular frontend components, integrates backend REST APIs, assists in test automation, and actively ships features in bi-weekly agile development cycles.',
+          skillGroups: [
+            {
+              title: 'Frontend & UI Core',
+              skills: ['JavaScript (ES6+)', 'React.js', 'HTML5 & Modern CSS', 'Tailwind CSS', 'Responsive Layouts']
+            },
+            {
+              title: 'Backend Integration & APIs',
+              skills: ['Node.js Basics', 'Express.js', 'REST API Consumption', 'CRUD Pipelines', 'Postman Testing']
+            },
+            {
+              title: 'Databases & Workflows',
+              skills: ['MongoDB', 'MySQL', 'Firebase Firestore', 'Git & GitHub Workflows', 'Agile Standups']
+            }
+          ]
+        }
+      ];
+
+      return (
+        <section id="team" className="relative py-24 bg-white border-t-3 border-black">
+          <div className="mx-auto max-w-7xl px-4 md:px-6">
+            <div className="text-center mb-16">
+              <span className="tag tag-yellow mb-3 inline-block">The Builders Behind Placingnes</span>
+              <h2 className="font-tech text-4xl sm:text-6xl text-black tracking-tight leading-none mt-2">
+                MEET OUR CORE <span className="bg-red-600 text-white px-3 py-1 border-2 border-black inline-block -rotate-1">ENGINEERING TEAM</span>
+              </h2>
+              <p className="text-gray-700 font-bold text-sm sm:text-base mt-4 max-w-2xl mx-auto">
+                Senior software architects, backend leads, full-stack builders, and mobile specialists dedicated to shipping enterprise-grade code with verified SLAs and zero technical debt.
+              </p>
+            </div>
+
+            {/* Co-Founder Feature Box */}
+            <div className="panel bg-[#080808] text-white p-7 md:p-9 border-3 border-black shadow-[6px_6px_0_#FFD700] mb-8">
+              <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 pb-6 border-b border-gray-800">
+                <div className="flex items-center gap-5">
+                  <div className="w-16 h-16 md:w-20 md:h-20 bg-yellow-400 text-black border-3 border-black flex items-center justify-center text-3xl md:text-4xl shadow-[4px_4px_0_#FFF] shrink-0">
+                    <i className={coFounder.primaryIcon} />
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-2 mb-1.5 flex-wrap">
+                      <span className="text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 border-2 bg-yellow-400 text-black border-black">
+                        {coFounder.badge}
+                      </span>
+                      <div className="flex items-center gap-1.5">
+                        {coFounder.roleIcons.map((ri, rIdx) => (
+                          <span key={rIdx} className="w-6 h-6 bg-gray-900 border border-gray-700 flex items-center justify-center text-[11px] text-yellow-400" title={ri.label}>
+                            <i className={ri.icon} />
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                    <h3 className="font-tech text-2xl sm:text-3xl text-white leading-tight">{coFounder.name}</h3>
+                    <p className="text-xs font-bold text-yellow-400 uppercase tracking-wide">{coFounder.displayRole}</p>
+                  </div>
+                </div>
+                <p className="text-xs text-gray-300 font-medium max-w-xl leading-relaxed">{coFounder.bio}</p>
+              </div>
+
+              <div className="grid md:grid-cols-2 gap-6 pt-6">
+                {coFounder.skillGroups.map((group, gIdx) => (
+                  <div key={gIdx} className="bg-[#121216] p-4 border border-gray-800">
+                    <p className="text-xs font-black uppercase text-yellow-400 tracking-wider mb-2.5 flex items-center gap-2">
+                      <i className="fa-solid fa-angle-right text-red-500" />
+                      <span>{group.title}</span>
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                      {group.skills.map((skill, sIdx) => (
+                        <span key={sIdx} className="text-xs font-semibold bg-gray-900 text-gray-200 px-2.5 py-1 border border-gray-700">{skill}</span>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* 2 BOXES SIDE BY SIDE ON BIG SCREEN */}
+            <div className="grid md:grid-cols-2 gap-8">
+              {teamMembers.map((member, idx) => (
+                <div key={idx} className="panel bg-white p-7 md:p-8 border-3 border-black flex flex-col justify-between shadow-[6px_6px_0_#080808] hover:shadow-[9px_9px_0_#E21818] transition-all duration-200">
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-4">
+                      <span className={`text-[10px] font-black uppercase tracking-wider px-2.5 py-1 border-2 ${member.tagColor}`}>{member.badge}</span>
+                      <div className="w-9 h-9 border-2 border-black flex items-center justify-center text-sm shadow-[2px_2px_0_#080808]" style={{ backgroundColor: member.accentColor, color: member.accentColor === '#FFD700' ? '#000' : '#FFF' }} title={member.displayRole}>
+                        <i className={member.primaryIcon} />
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-4 mb-4">
+                      <div className="w-16 h-16 border-3 border-black flex items-center justify-center text-2xl shadow-[3px_3px_0_#080808] shrink-0" style={{ backgroundColor: member.accentColor, color: member.accentColor === '#FFD700' ? '#000' : '#FFF' }}>
+                        <i className={member.primaryIcon} />
+                      </div>
+                      <div>
+                        <h3 className="font-tech text-2xl text-black leading-tight">{member.name}</h3>
+                        <p className="text-xs font-black text-red-600 uppercase tracking-wide">{member.displayRole}</p>
+                        <div className="flex items-center gap-1.5 mt-1.5">
+                          {member.roleIcons.map((ri, rIdx) => (
+                            <span key={rIdx} className="w-6 h-6 bg-gray-100 border border-black flex items-center justify-center text-[10px] text-gray-800" title={ri.label}>
+                              <i className={ri.icon} />
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+
+                    <p className="text-xs text-gray-700 font-medium leading-relaxed mb-5">{member.bio}</p>
+
+                    <div className="space-y-3.5 pt-4 border-t-2 border-gray-100">
+                      <p className="text-[11px] font-black uppercase tracking-wider text-black flex items-center gap-2">
+                        <i className="fa-solid fa-code text-red-600" />
+                        <span>Technical Stack &amp; Specialization in Detail</span>
+                      </p>
+                      {member.skillGroups.map((group, gIdx) => (
+                        <div key={gIdx} className="bg-gray-50 p-3 border border-gray-300">
+                          <p className="text-[10px] font-black uppercase text-gray-600 tracking-wider mb-2">{group.title}</p>
+                          <div className="flex flex-wrap gap-1.5">
+                            {group.skills.map((skill, sIdx) => (
+                              <span key={sIdx} className="text-[11px] font-bold bg-white text-gray-900 px-2 py-0.5 border border-black shadow-[1px_1px_0_#080808]">{skill}</span>
+                            ))}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="pt-4 mt-5 border-t border-gray-200 flex items-center justify-between text-[11px] font-bold text-gray-600">
+                    <span className="flex items-center gap-1.5">
+                      <span className="w-2 h-2 rounded-full bg-emerald-500 inline-block animate-pulse" />
+                      <span>Active Sprint Contributor</span>
+                    </span>
+                    <span className="uppercase text-[10px] font-black text-gray-400">Placingnes Pod</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-12 panel bg-yellow-300 p-6 border-3 border-black shadow-[6px_6px_0_#080808] flex flex-col md:flex-row items-center justify-between gap-4">
+              <div className="flex items-center gap-4">
+                <div className="w-12 h-12 bg-black text-white border-2 border-black flex items-center justify-center text-xl shrink-0"><i className="fa-solid fa-shield-halved" /></div>
+                <div>
+                  <p className="font-tech text-xl text-black uppercase">Direct Engineering Access · No Intermediaries</p>
+                  <p className="text-xs font-bold text-gray-800">You work directly in shared Slack/Teams channels with our tech lead, full-stack builders, mobile developers, and founders.</p>
+                </div>
+              </div>
+              <a href="#contact" className="btn btn-black text-xs py-3 px-6 whitespace-nowrap shadow-[3px_3px_0_#E21818]">
+                <span>Book Tech Architecture Call</span>
+                <i className="fa-solid fa-arrow-right text-[11px]" />
+              </a>
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    function Contact({ onMessageSent }) {
+      const [formData, setFormData] = useState({ name: '', email: '', company: '', phone: '', service: '', budget: '', message: '', ndaRequired: false });
+      const [error, setError] = useState('');
+
+      const handleChange = (e) => {
+        const { name, value, type, checked } = e.target;
+        setFormData({ ...formData, [name]: type === 'checkbox' ? checked : value });
+        if (error) setError('');
+      };
+
+      const handleSubmit = (e) => {
+        e.preventDefault();
+        if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
+          setError('⚡ Please fill in your Name, Work Email, and Project Details!');
+          return;
+        }
+        setFormData({ name: '', email: '', company: '', phone: '', service: '', budget: '', message: '', ndaRequired: false });
+        setError('');
+        if (onMessageSent) onMessageSent();
+      };
+
+      return (
+        <section id="contact" className="relative py-24 bg-[#FAFAFA]">
+          <div className="mx-auto max-w-7xl px-4 md:px-6">
+            <div className="text-center mb-14">
+              <span className="tag tag-red mb-3">Start An Enterprise Engagement</span>
+              <h2 className="font-tech text-4xl sm:text-6xl text-black tracking-tight leading-none mt-2">
+                LET'S ARCHITECT &amp; SCALE <span className="bg-yellow-300 px-2 py-0.5 border-2 border-black">YOUR VISION</span>
+              </h2>
+              <p className="text-gray-700 font-bold text-sm sm:text-base mt-4 max-w-2xl mx-auto">
+                Direct access to our senior tech architects and growth directors. We respond within 12 hours with a comprehensive technical roadmap and project scoping.
+              </p>
+            </div>
+
+            {/* 3 Key Contact Pillars: Email, Phone, Location */}
+            <div className="grid sm:grid-cols-3 gap-5 mb-12">
+              <a href="mailto:rudravanshi@placingnes.com" className="panel bg-white p-6 border-3 border-black shadow-[5px_5px_0_#080808] hover:shadow-[7px_7px_0_#E21818] transition-all flex items-center gap-4 group">
+                <div className="w-12 h-12 bg-yellow-400 text-black border-2 border-black flex items-center justify-center text-xl shrink-0 group-hover:scale-110 transition-transform">
+                  <i className="fa-solid fa-envelope" />
+                </div>
+                <div className="min-w-0">
+                  <span className="text-[10px] font-black uppercase tracking-wider text-gray-500 block">Direct Inquiries</span>
+                  <p className="font-extrabold text-sm text-black truncate group-hover:text-red-600 transition-colors">rudravanshi@placingnes.com</p>
+                  <span className="text-[11px] text-emerald-600 font-bold flex items-center gap-1.5 mt-0.5">
+                    <span className="w-2 h-2 rounded-full bg-emerald-500 inline-block animate-pulse" />
+                    12h Guaranteed Response
+                  </span>
+                </div>
+              </a>
+
+              <a href="tel:+918857857667" className="panel bg-white p-6 border-3 border-black shadow-[5px_5px_0_#080808] hover:shadow-[7px_7px_0_#E21818] transition-all flex items-center gap-4 group">
+                <div className="w-12 h-12 bg-red-600 text-white border-2 border-black flex items-center justify-center text-xl shrink-0 group-hover:scale-110 transition-transform">
+                  <i className="fa-solid fa-phone" />
+                </div>
+                <div className="min-w-0">
+                  <span className="text-[10px] font-black uppercase tracking-wider text-gray-500 block">Direct Phone / WhatsApp</span>
+                  <p className="font-extrabold text-sm text-black truncate group-hover:text-red-600 transition-colors">+91 88 57 85 76 67</p>
+                  <span className="text-[11px] text-gray-600 font-bold block mt-0.5">Direct Line &amp; Escalation</span>
+                </div>
+              </a>
+
+              <div className="panel bg-white p-6 border-3 border-black shadow-[5px_5px_0_#080808] flex items-center gap-4">
+                <div className="w-12 h-12 bg-black text-yellow-400 border-2 border-black flex items-center justify-center text-xl shrink-0">
+                  <i className="fa-solid fa-location-dot" />
+                </div>
+                <div className="min-w-0">
+                  <span className="text-[10px] font-black uppercase tracking-wider text-gray-500 block">Global Headquarters</span>
+                  <p className="font-extrabold text-sm text-black truncate">Based in Mumbai, India</p>
+                  <span className="text-[11px] text-gray-600 font-bold block mt-0.5">Serving US, UK, UAE &amp; APAC</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="grid lg:grid-cols-12 gap-10 items-start">
+              <div className="lg:col-span-5 panel bg-black text-white p-8 md:p-10 shadow-[6px_6px_0_#E21818] border-3 border-black">
+                <div className="flex items-center gap-2 mb-6">
+                  <span className="pulse-dot" />
+                  <span className="font-tech text-xs tracking-widest text-yellow-400 uppercase">EXECUTIVE ESCALATION</span>
+                </div>
+                <h3 className="font-tech text-2xl sm:text-3xl text-white mb-4 leading-tight">
+                  SPEAK DIRECTLY WITH OUR ARCHITECTS &amp; FOUNDERS
+                </h3>
+                <p className="text-gray-300 font-medium text-xs sm:text-sm leading-relaxed mb-6">
+                  No junior account managers. Every strategic inquiry is reviewed personally by co-founder Rudra and our senior leadership under mutual confidentiality.
+                </p>
+                <div className="space-y-5 pt-4 border-t border-gray-800">
+                  <a href="mailto:rudravanshi@placingnes.com" className="flex items-center gap-4 text-sm font-bold text-gray-200 hover:text-yellow-400 transition-colors group">
+                    <div className="w-11 h-11 border-2 border-yellow-400 bg-yellow-400/10 text-yellow-400 flex items-center justify-center text-base group-hover:scale-110 transition-transform"><i className="fa-solid fa-envelope" /></div>
+                    <div><p className="text-[10px] uppercase font-black tracking-wider text-yellow-400">Executive Email</p><p className="text-white text-xs sm:text-sm font-bold">rudravanshi@placingnes.com</p></div>
+                  </a>
+                  <a href="tel:+918857857667" className="flex items-center gap-4 text-sm font-bold text-gray-200 hover:text-red-400 transition-colors group">
+                    <div className="w-11 h-11 border-2 border-red-500 bg-red-500/10 text-red-400 flex items-center justify-center text-base group-hover:scale-110 transition-transform"><i className="fa-solid fa-phone" /></div>
+                    <div><p className="text-[10px] uppercase font-black tracking-wider text-red-400">Direct Line / WhatsApp</p><p className="text-white text-xs sm:text-sm font-bold">+91 88 57 85 76 67</p></div>
+                  </a>
+                  <div className="flex items-center gap-4 text-sm font-bold text-gray-200">
+                    <div className="w-11 h-11 border-2 border-emerald-500 bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-base"><i className="fa-solid fa-location-dot" /></div>
+                    <div><p className="text-[10px] uppercase font-black tracking-wider text-emerald-400">Global Operations</p><p className="text-white text-xs sm:text-sm font-bold">Based in Mumbai, India</p></div>
+                  </div>
+                </div>
+
+                <div className="mt-8 p-4 bg-[#14141A] border border-gray-800 text-xs text-gray-300 space-y-2">
+                  <div className="flex items-center gap-2 text-yellow-400 font-bold">
+                    <i className="fa-solid fa-shield-halved" />
+                    <span>Standard Global Engagement Protections</span>
+                  </div>
+                  <p className="text-[11px] leading-relaxed text-gray-400">
+                    We routinely execute client-provided bilateral NDAs. All intellectual property, code repositories, and ad accounts remain 100% owned by your company.
+                  </p>
+                </div>
+              </div>
+
+              <div className="lg:col-span-7 panel bg-white p-8 md:p-10 shadow-[6px_6px_0_#080808] border-3 border-black">
+                <form onSubmit={handleSubmit} noValidate>
+                  <div className="grid gap-5 sm:grid-cols-2">
+                    <div>
+                      <label htmlFor="name" className="text-xs font-black uppercase text-gray-900 block mb-1.5 tracking-wider">Your Name *</label>
+                      <input id="name" name="name" type="text" required value={formData.name} onChange={handleChange} className="cinput" placeholder="e.g. Alex Morgan" />
+                    </div>
+                    <div>
+                      <label htmlFor="email" className="text-xs font-black uppercase text-gray-900 block mb-1.5 tracking-wider">Work Email *</label>
+                      <input id="email" name="email" type="email" required value={formData.email} onChange={handleChange} className="cinput" placeholder="alex@company.com" />
+                    </div>
+                    <div>
+                      <label htmlFor="company" className="text-xs font-black uppercase text-gray-900 block mb-1.5 tracking-wider">Company</label>
+                      <input id="company" name="company" type="text" value={formData.company} onChange={handleChange} className="cinput" placeholder="e.g. Acme Tech Ltd" />
+                    </div>
+                    <div>
+                      <label htmlFor="phone" className="text-xs font-black uppercase text-gray-900 block mb-1.5 tracking-wider">Phone / WhatsApp</label>
+                      <input id="phone" name="phone" type="tel" value={formData.phone} onChange={handleChange} className="cinput" placeholder="+1 (555) 000-0000" />
+                    </div>
+                    <div>
+                      <label htmlFor="service" className="text-xs font-black uppercase text-gray-900 block mb-1.5 tracking-wider">Primary Need</label>
+                      <select id="service" name="service" value={formData.service} onChange={handleChange} className="cinput appearance-none cursor-pointer text-xs font-bold">
+                        <option value="">Select primary need…</option>
+                        <option>Autonomous AI Agents &amp; RAG Systems</option>
+                        <option>Custom SaaS Platform Development</option>
+                        <option>CRM &amp; ERP Enterprise Architecture</option>
+                        <option>Mobile App Development (iOS &amp; Android)</option>
+                        <option>Cloud Infrastructure &amp; DevOps (AWS/GCP)</option>
+                        <option>Performance Paid Media (Meta &amp; Google)</option>
+                        <option>Technical SEO &amp; Organic Dominance</option>
+                        <option>Full-Service Tech + Marketing Pod</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label htmlFor="budget" className="text-xs font-black uppercase text-gray-900 block mb-1.5 tracking-wider">Budget Tier (USD)</label>
+                      <select id="budget" name="budget" value={formData.budget} onChange={handleChange} className="cinput appearance-none cursor-pointer text-xs font-bold">
+                        <option value="">Select investment tier…</option>
+                        <option>$3,000 - $7,500 / month</option>
+                        <option>$7,500 - $15,000 / month</option>
+                        <option>$15,000 - $50,000 / month</option>
+                        <option>$50,000+ Enterprise Contract</option>
+                      </select>
+                    </div>
+                    <div className="sm:col-span-2">
+                      <label htmlFor="message" className="text-xs font-black uppercase text-gray-900 block mb-1.5 tracking-wider">Project Scope &amp; Objectives *</label>
+                      <textarea id="message" name="message" rows={4} required value={formData.message} onChange={handleChange} className="cinput resize-y text-xs font-medium" placeholder="Describe your product, current tech stack, revenue goals, and target timeline…" />
+                    </div>
+                    <div className="sm:col-span-2 flex items-center gap-2.5 pt-1">
+                      <input id="ndaRequired" name="ndaRequired" type="checkbox" checked={formData.ndaRequired} onChange={handleChange} className="w-4 h-4 accent-red-600 border-2 border-black cursor-pointer" />
+                      <label htmlFor="ndaRequired" className="text-xs font-bold text-gray-800 cursor-pointer select-none">
+                        Please send a mutual Non-Disclosure Agreement (NDA) before our technical call
+                      </label>
+                    </div>
+                  </div>
+                  {error && <div className="mt-4 p-3 bg-red-100 border-2 border-red-600 text-red-800 font-bold text-xs">{error}</div>}
+                  <button type="submit" className="btn btn-red mt-6 w-full text-sm py-4 shadow-[4px_4px_0_#080808]">
+                    <span>Submit Strategy Request // 12h Response Guarantee</span>
+                    <i className="fa-solid fa-paper-plane" />
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    function Toast({ show }) {
+      if (!show) return null;
+      return (
+        <div id="formToast" className="panel panel-yellow fixed bottom-8 left-1/2 z-[150] px-6 py-4 font-bold shadow-[6px_6px_0_#080808]" style={{ transform: 'translateX(-50%) translateY(0)', whiteSpace: 'nowrap' }} role="status">
+          <i className="fa-solid fa-bolt mr-2" style={{ color: 'var(--red)', fontSize: '1.2rem' }} />
+          Request received! Founder Rudra &amp; our senior architects will respond within 12 hours.
+        </div>
+      );
+    }
+
+    function Footer() {
+      return (
+        <footer style={{ background: 'var(--red)', borderTop: '6px solid var(--black)' }} className="py-16 text-black relative z-10">
+          <div className="mx-auto max-w-7xl px-4 md:px-6">
+            <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4 font-bold footer-grid">
+              <div className="flex flex-col gap-4">
+                <BrandLogo size="footer" />
+                <span className="tag tag-black text-[11px] font-black inline-block w-fit">GLOBAL TECH &amp; GROWTH STUDIO</span>
+                <p className="text-xs text-black/90 font-medium leading-relaxed">
+                  Engineering autonomous AI systems, custom SaaS, and enterprise mobile apps paired with high-performance international digital marketing.
+                </p>
+                <div className="text-[11px] font-bold text-black/80 space-y-1">
+                  <p>📍 Global HQ: Mumbai, India</p>
+                  <p>🌍 Cross-Timezone: US · UK · UAE · APAC</p>
+                </div>
+              </div>
+              <div>
+                <p className="font-tech text-xl text-black mb-4">AI &amp; Tech Systems</p>
+                <ul className="space-y-2 text-xs uppercase font-extrabold text-black/90">
+                  <li><a href="#services" className="hover:underline">Autonomous AI Agents</a></li>
+                  <li><a href="#services" className="hover:underline">Enterprise RAG Systems</a></li>
+                  <li><a href="#services" className="hover:underline">Custom CRM &amp; ERP Platforms</a></li>
+                  <li><a href="#services" className="hover:underline">Multi-Tenant SaaS</a></li>
+                  <li><a href="#services" className="hover:underline">iOS &amp; Android Apps</a></li>
+                  <li><a href="#services" className="hover:underline">DevOps &amp; Cloud (AWS/GCP)</a></li>
+                </ul>
+              </div>
+              <div>
+                <p className="font-tech text-xl text-black mb-4">Growth &amp; Marketing</p>
+                <ul className="space-y-2 text-xs uppercase font-extrabold text-black/90">
+                  <li><a href="#services" className="hover:underline">Paid Media (Meta &amp; Google)</a></li>
+                  <li><a href="#services" className="hover:underline">Technical SEO &amp; Optimization</a></li>
+                  <li><a href="#services" className="hover:underline">Celebrity Endorsements</a></li>
+                  <li><a href="#services" className="hover:underline">High-Conversion Video Studio</a></li>
+                  <li><a href="#services" className="hover:underline">Corporate Brand Identity</a></li>
+                  <li><a href="#services" className="hover:underline">CRO &amp; Funnel Architecture</a></li>
+                </ul>
+              </div>
+              <div>
+                <p className="font-tech text-xl text-black mb-4">Executive Desk</p>
+                <div className="space-y-2 text-xs font-bold mb-4">
+                  <p className="text-black/80">Co-Founder &amp; Tech Lead:</p>
+                  <a href="mailto:rudravanshi@placingnes.com" className="block text-white bg-black px-3 py-2 border-2 border-black hover:bg-yellow-400 hover:text-black transition-colors">
+                    rudravanshi@placingnes.com
+                  </a>
+                  <p className="text-[11px] text-black/80">Direct Line: +91 88 57 85 76 67</p>
+                </div>
+                <div className="flex flex-wrap gap-2 mb-4 footer-social">
+                  <a href="https://www.linkedin.com/company/placingnes/" target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-white text-black border-2 border-black flex items-center justify-center hover:bg-black hover:text-white transition-colors"><i className="fa-brands fa-linkedin-in text-base" /></a>
+                  <a href="https://www.instagram.com/placingnes?igsh=MXJ6ZXE4MnV0aXozcg==" target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-white text-black border-2 border-black flex items-center justify-center hover:bg-black hover:text-white transition-colors"><i className="fa-brands fa-instagram text-base" /></a>
+                  <a href="#" className="w-10 h-10 bg-white text-black border-2 border-black flex items-center justify-center hover:bg-black hover:text-white transition-colors"><i className="fa-brands fa-x-twitter text-base" /></a>
+                </div>
+              </div>
+            </div>
+            <div className="mt-12 pt-6 border-t-3 border-black flex flex-col md:flex-row justify-between items-center font-bold text-xs uppercase gap-4">
+              <p>© 2026 Placingnes Business Solutions Pvt. Ltd. All rights reserved.</p>
+              <div className="flex gap-5 text-black">
+                <a href="#" className="hover:underline">Privacy Policy</a>
+                <a href="#" className="hover:underline">Terms of Service</a>
+                <a href="#" className="hover:underline">Security &amp; IP Protection</a>
+              </div>
+            </div>
+          </div>
+        </footer>
+      );
+    }
+
+    function App() {
+      const [showToast, setShowToast] = useState(false);
+
+      const handleMessageSent = () => {
+        setShowToast(true);
+        setTimeout(() => setShowToast(false), 4500);
+      };
+
+      return (
+        <div className="min-h-screen bg-white text-black selection:bg-yellow-300 selection:text-black">
+          <Toast show={showToast} />
+          <Navbar />
+          <main>
+            <Hero />
+            <Ticker />
+            <TechStack />
+            <About />
+            <Services />
+            <Process />
+            <WhyUs />
+            <Portfolio />
+            <Testimonials />
+            <Pricing />
+            <Team />
+            <Contact onMessageSent={handleMessageSent} />
+          </main>
+          <Footer />
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>
