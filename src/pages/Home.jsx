@@ -1,0 +1,72 @@
+import React, { useState } from 'react';
+import Hero from '../components/Hero';
+import Ticker from '../components/Ticker';
+import TechStack from '../components/TechStack';
+import About from '../components/About';
+import Services from '../components/Services';
+import Process from '../components/Process';
+import WhyUs from '../components/WhyUs';
+import Portfolio from '../components/Portfolio';
+import Testimonials from '../components/Testimonials';
+import Pricing from '../components/Pricing';
+import Team from '../components/Team';
+import Contact from '../components/Contact';
+import Toast from '../components/Toast';
+
+export default function Home({ onMessageSent }) {
+  const [showToast, setShowToast] = useState(false);
+
+  const handleMessageSent = () => {
+    setShowToast(true);
+    setTimeout(() => {
+      setShowToast(false);
+    }, 4500);
+    if (onMessageSent) onMessageSent();
+  };
+
+  return (
+    <>
+      {/* Success Notification */}
+      <Toast show={showToast} />
+
+      {/* Main Content Sections */}
+      <main>
+        {/* Enterprise Command Hero */}
+        <Hero />
+
+        {/* Global Capabilities Marquee Ticker */}
+        <Ticker />
+
+        {/* Enterprise Cloud & Tech Stack Showcase */}
+        <TechStack />
+
+        {/* About Architecture & Manifesto */}
+        <About />
+
+        {/* Dual-Pillar Tech & Growth Services */}
+        <Services />
+
+        {/* 4-Step Battle-Tested Engineering Methodology */}
+        <Process />
+
+        {/* Why International Teams Trust Placingnes */}
+        <WhyUs />
+
+        {/* Verified Quantified Case Studies */}
+        <Portfolio />
+
+        {/* Global Executive Endorsements */}
+        <Testimonials />
+
+        {/* Transparent International Engagement Tiers */}
+        <Pricing />
+
+        {/* Core Engineering Leadership Team */}
+        <Team />
+
+        {/* Enterprise Intake with Direct Co-Founder Access */}
+        <Contact onMessageSent={handleMessageSent} />
+      </main>
+    </>
+  );
+}
