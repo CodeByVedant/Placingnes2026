@@ -1,11 +1,14 @@
 import React, { useState } from 'react';
 import Hero from '../components/Hero';
 import Ticker from '../components/Ticker';
+import TrustBadges from '../components/TrustBadges';
 import TechStack from '../components/TechStack';
+import SocialProof from '../components/SocialProof';
 import About from '../components/About';
 import Services from '../components/Services';
 import Process from '../components/Process';
 import WhyUs from '../components/WhyUs';
+import Guarantee from '../components/Guarantee';
 import Portfolio from '../components/Portfolio';
 import Testimonials from '../components/Testimonials';
 import Pricing from '../components/Pricing';
@@ -34,11 +37,17 @@ export default function Home({ onMessageSent }) {
         {/* Enterprise Command Hero */}
         <Hero />
 
+        {/* Trust & Security Badges */}
+        <TrustBadges />
+
         {/* Global Capabilities Marquee Ticker */}
         <Ticker />
 
         {/* Enterprise Cloud & Tech Stack Showcase */}
         <TechStack />
+
+        {/* Social Proof & Live Activity */}
+        <SocialProof />
 
         {/* About Architecture & Manifesto */}
         <About />
@@ -51,6 +60,9 @@ export default function Home({ onMessageSent }) {
 
         {/* Why International Teams Trust Placingnes */}
         <WhyUs />
+
+        {/* Zero-Risk Guarantee */}
+        <Guarantee />
 
         {/* Verified Quantified Case Studies */}
         <Portfolio />
