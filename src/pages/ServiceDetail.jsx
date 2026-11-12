@@ -11,6 +11,19 @@ export default function ServiceDetail() {
     window.scrollTo(0, 0);
   }, [serviceId]);
 
+  // Function to handle navigation to services section
+  const handleBackToServices = (e) => {
+    e.preventDefault();
+    navigate('/');
+    // Wait for navigation to complete, then scroll to services
+    setTimeout(() => {
+      const servicesSection = document.getElementById('services');
+      if (servicesSection) {
+        servicesSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }, 100);
+  };
+
   if (!service) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-white">
@@ -31,14 +44,15 @@ export default function ServiceDetail() {
         <div className="max-w-7xl mx-auto px-4 md:px-6 py-4">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             {/* Back Link */}
-            <Link 
-              to="/#services" 
-              className="inline-flex items-center gap-2 font-bold text-sm hover:text-red-600 transition-colors"
+            <a
+              href="#services"
+              onClick={handleBackToServices}
+              className="inline-flex items-center gap-2 font-bold text-sm hover:text-red-600 transition-colors cursor-pointer"
               style={{ color: 'var(--text-primary)' }}
             >
               <i className="fa-solid fa-arrow-left"></i>
               <span>Back to All Services</span>
-            </Link>
+            </a>
 
        
           </div>
@@ -230,9 +244,13 @@ export default function ServiceDetail() {
               <span>Start Your Project</span>
               <i className="fa-solid fa-arrow-right"></i>
             </Link>
-            <Link to="/#services" className="btn btn-yellow text-base py-4 px-8">
+            <a 
+              href="#services" 
+              onClick={handleBackToServices}
+              className="btn btn-yellow text-base py-4 px-8 cursor-pointer"
+            >
               <span>View All Services</span>
-            </Link>
+            </a>
           </div>
         </div>
       </section>
@@ -297,13 +315,14 @@ export default function ServiceDetail() {
 
           {/* Back to All Services CTA */}
           <div className="text-center mt-10">
-            <Link 
-              to="/#services" 
-              className="btn btn-black inline-flex items-center gap-3 text-base py-4 px-8"
+            <a
+              href="#services"
+              onClick={handleBackToServices}
+              className="btn btn-black inline-flex items-center gap-3 text-base py-4 px-8 cursor-pointer"
             >
               <i className="fa-solid fa-th text-sm"></i>
               <span>View All Services</span>
-            </Link>
+            </a>
           </div>
         </div>
       </section>
@@ -323,10 +342,14 @@ export default function ServiceDetail() {
               <i className="fa-solid fa-info-circle text-2xl text-red-600 mb-2"></i>
               <p className="text-xs font-bold text-black">About Us</p>
             </Link>
-            <Link to="/#services" className="panel bg-white p-4 text-center border-2 border-black hover:shadow-[4px_4px_0_#E21818] transition-all">
+            <a 
+              href="#services" 
+              onClick={handleBackToServices}
+              className="panel bg-white p-4 text-center border-2 border-black hover:shadow-[4px_4px_0_#E21818] transition-all cursor-pointer"
+            >
               <i className="fa-solid fa-briefcase text-2xl text-red-600 mb-2"></i>
               <p className="text-xs font-bold text-black">All Services</p>
-            </Link>
+            </a>
             <Link to="/#team" className="panel bg-white p-4 text-center border-2 border-black hover:shadow-[4px_4px_0_#E21818] transition-all">
               <i className="fa-solid fa-users text-2xl text-red-600 mb-2"></i>
               <p className="text-xs font-bold text-black">Our Team</p>
