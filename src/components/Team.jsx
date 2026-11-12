@@ -28,62 +28,32 @@ const CO_FOUNDER = {
 
 const TEAM_MEMBERS = [
   {
-    name: 'Parag Yadav',
-    role: 'Backend Developer - Team Lead',
-    displayRole: 'Backend Developer - Team Lead',
-    badge: 'BACKEND ARCHITECTURE & TEAM LEAD',
+    name: 'Satyam Sawant',
+    role: 'CTO & Team Lead',
+    displayRole: 'CTO & Team Lead',
+    badge: 'CHIEF TECHNOLOGY OFFICER & ENGINEERING LEAD',
     tagColor: 'bg-red-600 text-white border-black',
     accentColor: '#E21818',
-    primaryIcon: 'fa-solid fa-server',
+    primaryIcon: 'fa-solid fa-crown',
     roleIcons: [
-      { icon: 'fa-solid fa-server', label: 'Backend Architecture' },
-      { icon: 'fa-solid fa-users-gear', label: 'Engineering Team Lead' },
-      { icon: 'fa-solid fa-database', label: 'Database Systems' },
-      { icon: 'fa-solid fa-network-wired', label: 'Distributed Systems' }
+      { icon: 'fa-solid fa-crown', label: 'CTO & Team Lead' },
+      { icon: 'fa-solid fa-users-gear', label: 'Engineering Leadership' },
+      { icon: 'fa-solid fa-layer-group', label: 'Full Stack Architecture' },
+      { icon: 'fa-solid fa-code-branch', label: 'Technical Strategy' }
     ],
-    bio: 'Leads our core backend engineering pod, architecting high-concurrency microservices, data pipelines, caching layers, and database schemas with 99.99% uptime guarantees.',
+    bio: 'Leads the entire engineering team as CTO, architecting scalable full-stack systems, managing technical roadmaps, and overseeing all development operations from frontend to backend infrastructure.',
     skillGroups: [
       {
-        title: 'Core Backend & Frameworks',
-        skills: ['Node.js', 'Express.js', 'NestJS', 'Go (Golang)', 'Python (FastAPI)', 'REST & gRPC']
+        title: 'Leadership & Architecture',
+        skills: ['Technical Leadership', 'Team Management', 'System Architecture', 'Code Review & Mentoring', 'Sprint Planning', 'Technical Strategy']
       },
       {
-        title: 'Databases & Distributed Systems',
-        skills: ['PostgreSQL', 'MySQL', 'Redis Caching', 'MongoDB', 'Apache Kafka', 'RabbitMQ']
+        title: 'Full Stack Development',
+        skills: ['React.js', 'Next.js', 'TypeScript', 'Node.js', 'Express.js', 'PostgreSQL', 'MongoDB', 'Redis']
       },
       {
-        title: 'DevOps & Leadership',
-        skills: ['Docker & Kubernetes', 'AWS (ECS, Lambda, RDS)', 'CI/CD Pipelines', 'Sprint Scoping & Code Reviews']
-      }
-    ]
-  },
-  {
-    name: 'Satyam Sawant',
-    role: 'Full Stack Developer',
-    displayRole: 'Full Stack Developer',
-    badge: 'FULL STACK ARCHITECTURE',
-    tagColor: 'bg-black text-yellow-400 border-black',
-    accentColor: '#080808',
-    primaryIcon: 'fa-solid fa-layer-group',
-    roleIcons: [
-      { icon: 'fa-solid fa-layer-group', label: 'Full Stack Systems' },
-      { icon: 'fa-solid fa-laptop-code', label: 'Frontend Architecture' },
-      { icon: 'fa-solid fa-code', label: 'API & Microservices' },
-      { icon: 'fa-solid fa-bolt', label: 'High-Performance UI' }
-    ],
-    bio: 'Engineers complete end-to-end full-stack web applications, architecting responsive frontend interfaces coupled with scalable backend microservices and real-time state engines.',
-    skillGroups: [
-      {
-        title: 'Frontend Engineering',
-        skills: ['React.js 18', 'Next.js (App Router)', 'TypeScript', 'Tailwind CSS', 'Redux Toolkit', 'Zustand']
-      },
-      {
-        title: 'Backend & APIs',
-        skills: ['Node.js', 'Express.js', 'RESTful APIs', 'GraphQL', 'WebSockets', 'JWT & OAuth 2.0']
-      },
-      {
-        title: 'Databases & Tooling',
-        skills: ['PostgreSQL', 'MongoDB', 'Redis', 'Prisma ORM', 'Docker', 'Vite & Jest Testing']
+        title: 'DevOps & Infrastructure',
+        skills: ['Docker', 'AWS/GCP', 'CI/CD Pipelines', 'Microservices', 'API Design', 'Performance Optimization']
       }
     ]
   },
@@ -146,6 +116,66 @@ const TEAM_MEMBERS = [
         skills: ['MongoDB', 'MySQL', 'Firebase Firestore', 'Git & GitHub Workflows', 'Agile Standups']
       }
     ]
+  },
+  {
+    name: 'Vansh Paste',
+    role: 'Cyber Analyst & Developer',
+    displayRole: 'Cyber Analyst & Developer',
+    badge: 'CYBERSECURITY & DEVELOPMENT',
+    tagColor: 'bg-purple-600 text-white border-black',
+    accentColor: '#7C3AED',
+    primaryIcon: 'fa-solid fa-shield-halved',
+    roleIcons: [
+      { icon: 'fa-solid fa-shield-halved', label: 'Cybersecurity' },
+      { icon: 'fa-solid fa-bug-slash', label: 'Vulnerability Analysis' },
+      { icon: 'fa-solid fa-code', label: 'Secure Development' },
+      { icon: 'fa-solid fa-lock', label: 'Security Compliance' }
+    ],
+    bio: 'Specializes in cybersecurity analysis, penetration testing, and secure application development. Ensures all systems meet security compliance standards while actively contributing to development sprints.',
+    skillGroups: [
+      {
+        title: 'Cybersecurity & Analysis',
+        skills: ['Penetration Testing', 'Vulnerability Assessment', 'Security Audits', 'OWASP Standards', 'Threat Modeling', 'Incident Response']
+      },
+      {
+        title: 'Secure Development',
+        skills: ['Python', 'Node.js', 'Security Automation', 'API Security', 'Authentication Systems', 'Encryption Protocols']
+      },
+      {
+        title: 'Tools & Compliance',
+        skills: ['Burp Suite', 'Metasploit', 'Wireshark', 'Nmap', 'GDPR & ISO 27001', 'Security Documentation']
+      }
+    ]
+  },
+  {
+    name: 'Arnold Philip',
+    role: 'Human Resources - HR',
+    displayRole: 'Human Resources - Payrolls, Onboarding & Client Relations',
+    badge: 'HR & BUSINESS OPERATIONS',
+    tagColor: 'bg-orange-600 text-white border-black',
+    accentColor: '#EA580C',
+    primaryIcon: 'fa-solid fa-user-tie',
+    roleIcons: [
+      { icon: 'fa-solid fa-user-tie', label: 'Human Resources' },
+      { icon: 'fa-solid fa-money-bill-wave', label: 'Payroll Management' },
+      { icon: 'fa-solid fa-handshake', label: 'Client Relations' },
+      { icon: 'fa-solid fa-phone', label: 'Cold Calling & Outreach' }
+    ],
+    bio: 'Manages all HR operations including payroll processing, employee onboarding, and serves as the primary liaison for client outreach. Works directly with Co-Founder Rudravanshi Manyar on cold calls, email campaigns, and client relationship management.',
+    skillGroups: [
+      {
+        title: 'HR & Payroll Operations',
+        skills: ['Payroll Processing', 'Employee Onboarding', 'Benefits Administration', 'HR Compliance', 'Performance Reviews', 'Contract Management']
+      },
+      {
+        title: 'Client Relations & Outreach',
+        skills: ['Cold Calling', 'Email Campaigns', 'Client Follow-ups', 'CRM Management', 'Lead Qualification', 'Appointment Setting']
+      },
+      {
+        title: 'Business Operations',
+        skills: ['MS Office Suite', 'Google Workspace', 'HRMS Software', 'Communication Skills', 'Stakeholder Management', 'Documentation']
+      }
+    ]
   }
 ];
 
@@ -160,10 +190,10 @@ export default function Team() {
             The Builders Behind Placingnes
           </span>
           <h2 className="font-tech text-4xl sm:text-6xl text-black tracking-tight leading-none mt-2">
-            MEET OUR CORE <span className="bg-red-600 text-white px-3 py-1 border-2 border-black inline-block -rotate-1">ENGINEERING TEAM</span>
+            MEET OUR <span className="bg-red-600 text-white px-3 py-1 border-2 border-black inline-block -rotate-1">CORE TEAM</span>
           </h2>
           <p className="text-gray-700 font-bold text-sm sm:text-base mt-4 max-w-2xl mx-auto">
-            Senior software architects, backend leads, full-stack builders, and mobile specialists dedicated to shipping enterprise-grade code with verified SLAs and zero technical debt.
+            Led by our Co-Founder and CTO, our diverse team includes full-stack engineers, mobile specialists, cybersecurity experts, and HR professionals dedicated to delivering enterprise-grade solutions.
           </p>
         </div>
 

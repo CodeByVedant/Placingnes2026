@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
-import { getServiceById } from '../data/servicesData';
+import { getServiceById, servicesData } from '../data/servicesData';
 
 export default function ServiceDetail() {
   const { serviceId } = useParams();
@@ -231,6 +231,77 @@ export default function ServiceDetail() {
               <i className="fa-solid fa-arrow-right"></i>
             </Link>
             <Link to="/#services" className="btn btn-yellow text-base py-4 px-8">
+              <span>View All Services</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Browse Other Services Section */}
+      <section className="py-16 border-t-3" style={{ borderColor: 'var(--border-color)', backgroundColor: 'var(--bg-secondary)' }}>
+        <div className="max-w-7xl mx-auto px-4 md:px-6">
+          <div className="text-center mb-10">
+            <span className="tag tag-red mb-3 inline-block">EXPAND YOUR SOLUTIONS</span>
+            <h2 className="font-tech text-3xl sm:text-4xl md:text-5xl mb-4" style={{ color: 'var(--text-primary)' }}>
+              BROWSE OTHER SERVICES
+            </h2>
+            <p className="text-base font-bold" style={{ color: 'var(--text-secondary)' }}>
+              Explore our complete range of enterprise solutions
+            </p>
+          </div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {servicesData
+              .filter(s => s.id !== serviceId) // Exclude current service
+              .map((otherService) => (
+                <Link
+                  key={otherService.id}
+                  to={`/service/${otherService.id}`}
+                  className="panel bg-white p-6 border-3 border-black shadow-[4px_4px_0_#080808] hover:shadow-[6px_6px_0_#E21818] transition-all group"
+                >
+                  {/* Service Icon & Badge */}
+                  <div className="flex items-start justify-between mb-4">
+                    <div 
+                      className="w-14 h-14 border-3 border-black flex items-center justify-center text-2xl shadow-[3px_3px_0_#080808] group-hover:shadow-[4px_4px_0_#E21818] transition-all"
+                      style={{ 
+                        backgroundColor: otherService.vol.includes('VOL') ? '#E21818' : '#FFD700',
+                        color: '#FFF'
+                      }}
+                    >
+                      <i className={otherService.icon}></i>
+                    </div>
+                    <span className="tag tag-black text-xs">{otherService.vol}</span>
+                  </div>
+
+                  {/* Service Info */}
+                  <div className="mb-3">
+                    <span className="tag tag-yellow text-[10px] mb-2 inline-block">{otherService.badge}</span>
+                    <h3 className="font-tech text-xl text-black mb-2 group-hover:text-red-600 transition-colors">
+                      {otherService.title}
+                    </h3>
+                  </div>
+
+                  {/* Short Description */}
+                  <p className="text-sm font-semibold text-gray-700 mb-4 leading-relaxed">
+                    {otherService.shortDesc}
+                  </p>
+
+                  {/* View Details Button */}
+                  <div className="flex items-center gap-2 text-red-600 font-bold text-sm group-hover:gap-3 transition-all">
+                    <span>View Details</span>
+                    <i className="fa-solid fa-arrow-right text-xs"></i>
+                  </div>
+                </Link>
+              ))}
+          </div>
+
+          {/* Back to All Services CTA */}
+          <div className="text-center mt-10">
+            <Link 
+              to="/#services" 
+              className="btn btn-black inline-flex items-center gap-3 text-base py-4 px-8"
+            >
+              <i className="fa-solid fa-th text-sm"></i>
               <span>View All Services</span>
             </Link>
           </div>
