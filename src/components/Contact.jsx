@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHONE_REGEX = /^[+\d\s().-]{7,30}$/;
@@ -39,12 +39,22 @@ function validateForm(data) {
   return errors;
 }
 
-export default function Contact({ onMessageSent }) {
+export default function Contact({ onMessageSent, preselectedInquiry }) {
   const [formData, setFormData] = useState(INITIAL_FORM_DATA);
   const [fieldErrors, setFieldErrors] = useState({});
   const [error, setError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submittedSuccess, setSubmittedSuccess] = useState(false);
+
+  useEffect(() => {
+    if (!preselectedInquiry) return;
+    setFormData((prev) => ({
+      ...prev,
+      service: preselectedInquiry.service || prev.service,
+      budget: preselectedInquiry.budget || prev.budget
+    }));
+    setSubmittedSuccess(false);
+  }, [preselectedInquiry]);
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
@@ -182,7 +192,7 @@ export default function Contact({ onMessageSent }) {
             LET'S ARCHITECT &amp; SCALE <span className="bg-yellow-300 px-2 py-0.5 border-2 border-black">YOUR VISION</span>
           </h2>
           <p className="text-gray-700 font-bold text-sm sm:text-base mt-4 max-w-2xl mx-auto">
-            Direct access to our senior tech architects and growth directors. We respond within 12 hours with a comprehensive technical roadmap and project scoping.
+            Direct access to our senior tech architects and growth directors. We respond within 2 hours with a comprehensive technical roadmap and project scoping.
           </p>
         </div>
 
@@ -205,7 +215,7 @@ export default function Contact({ onMessageSent }) {
               </p>
               <span className="text-[11px] text-emerald-600 font-bold flex items-center gap-1.5 mt-0.5">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 inline-block animate-pulse" />
-                12h Guaranteed Response
+                2h Guaranteed Response
               </span>
             </div>
           </a>
@@ -433,10 +443,12 @@ export default function Contact({ onMessageSent }) {
                     <option>Custom SaaS Platform Development</option>
                     <option>CRM &amp; ERP Enterprise Architecture</option>
                     <option>Mobile App Development (iOS &amp; Android)</option>
+                    <option>Full-Stack Web Engineering</option>
                     <option>Cloud Infrastructure &amp; DevOps (AWS/GCP)</option>
                     <option>Performance Paid Media (Meta &amp; Google Ads)</option>
                     <option>Technical SEO &amp; Organic Dominance</option>
                     <option>Celebrity &amp; Influencer Endorsements</option>
+                    <option>Brand, Video &amp; Social Growth Studio</option>
                     <option>Full-Service Tech + Marketing Pod</option>
                   </select>
                 </div>
@@ -536,7 +548,7 @@ export default function Contact({ onMessageSent }) {
                 >
                   <i className="fa-solid fa-circle-check text-emerald-600 text-sm" />
                   <span>
-                    Thank you! Your strategy request has been sent. Our architects will respond within 12 hours.
+                    Thank you! Your strategy request has been sent. Our architects will respond within 2 hours.
                   </span>
                 </div>
               )}
@@ -549,7 +561,7 @@ export default function Contact({ onMessageSent }) {
                 <span>
                   {isSubmitting
                     ? 'Sending Strategy Request…'
-                    : 'Submit Strategy Request // 12h Response Guarantee'}
+                    : 'Submit Strategy Request // 2h Response Guarantee'}
                 </span>
                 <i
                   className={`fa-solid ${

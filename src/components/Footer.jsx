@@ -1,7 +1,81 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import BrandLogo from './BrandLogo';
 
+const LEGAL_DOCS = {
+  privacy: {
+    title: 'Privacy Policy',
+    tag: 'DATA GOVERNANCE',
+    sections: [
+      {
+        heading: 'Information We Collect',
+        body: 'When you submit an inquiry via our website, we collect only the contact and project details you voluntarily provide (such as name, work email, company, phone number, and project scope).'
+      },
+      {
+        heading: 'How We Use Your Data',
+        body: 'Your information is used strictly to evaluate your project requirements, prepare technical proposals, execute mutual NDAs, and communicate with you regarding Placingnes services. We never sell or rent client data to third parties.'
+      },
+      {
+        heading: 'Data Deletion & Contact',
+        body: 'You may request access, correction, or deletion of your inquiry records at any time by emailing rudravanshi@placingnes.com.'
+      }
+    ]
+  },
+  terms: {
+    title: 'Terms of Service',
+    tag: 'ENGAGEMENT TERMS',
+    sections: [
+      {
+        heading: 'Scope & Statements of Work',
+        body: 'All engineering, AI, SaaS, and performance marketing engagements are governed by a mutually signed Master Services Agreement (MSA) and milestone-based Statement of Work (SOW).'
+      },
+      {
+        heading: '100% Client IP Ownership',
+        body: 'Upon milestone settlement, all custom source code, AI workflows, documentation, and creative deliverables created specifically for your engagement transfer 100% to your organization.'
+      },
+      {
+        heading: 'Confidentiality',
+        body: 'All strategic discussions, architectural assessments, and shared materials are treated as strictly confidential, with bilateral NDAs executed prior to technical discovery.'
+      }
+    ]
+  },
+  security: {
+    title: 'Security Overview',
+    tag: 'ENTERPRISE SECURITY',
+    sections: [
+      {
+        heading: 'Zero-Trust Access & Encryption',
+        body: 'We enforce TLS 1.3 encryption in transit, least-privilege IAM access controls, secrets isolation via environment vaults, and strict repository governance across GitHub and cloud infrastructure.'
+      },
+      {
+        heading: 'AI & Data Isolation',
+        body: 'Enterprise RAG and autonomous AI systems are architected with tenant-isolated vector indexes and private API endpoints so proprietary client knowledge never trains public models.'
+      },
+      {
+        heading: 'Compliance Alignment',
+        body: 'Engineering workflows and deployment pipelines are designed in alignment with GDPR and SOC-2 security best practices.'
+      }
+    ]
+  }
+};
+
 export default function Footer() {
+  const [activeDoc, setActiveDoc] = useState(null);
+
+  useEffect(() => {
+    if (!activeDoc) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setActiveDoc(null);
+    };
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [activeDoc]);
+
+  const currentDoc = activeDoc ? LEGAL_DOCS[activeDoc] : null;
   return (
     <footer
       style={{ background: 'var(--red)', borderTop: '6px solid var(--black)' }}
@@ -86,13 +160,6 @@ export default function Footer() {
               >
                 <i className="fa-brands fa-instagram text-base" />
               </a>
-              <a
-                href="#"
-                aria-label="Twitter / X"
-                className="w-10 h-10 bg-white text-black border-2 border-black flex items-center justify-center hover:bg-black hover:text-white transition-colors"
-              >
-                <i className="fa-brands fa-x-twitter text-base" />
-              </a>
             </div>
           </div>
 
@@ -105,14 +172,85 @@ export default function Footer() {
             <span className="hidden md:inline">|</span>
             <span className="text-[11px]">🛡️ 100% IP Transfer &amp; Strict NDA Guaranteed</span>
           </div>
-          <div className="flex gap-5 text-black">
-            <a href="#" className="hover:underline">Privacy Policy</a>
-            <a href="#" className="hover:underline">Terms of Service</a>
-            <a href="#" className="hover:underline">Security Whitepaper</a>
+          <div className="flex flex-wrap gap-5 text-black">
+            <button
+              type="button"
+              onClick={() => setActiveDoc('privacy')}
+              className="hover:underline uppercase font-bold cursor-pointer"
+            >
+              Privacy Policy
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveDoc('terms')}
+              className="hover:underline uppercase font-bold cursor-pointer"
+            >
+              Terms of Service
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveDoc('security')}
+              className="hover:underline uppercase font-bold cursor-pointer"
+            >
+              Security Overview
+            </button>
           </div>
         </div>
 
       </div>
+
+      {/* In-Page Legal / Security Modal */}
+      {currentDoc && (
+        <div
+          className="fixed inset-0 z-[140] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="legal-modal-title"
+          onClick={() => setActiveDoc(null)}
+        >
+          <div
+            className="panel-static bg-white text-black w-full max-w-xl max-h-[85vh] overflow-y-auto p-6 sm:p-8 border-3 border-black shadow-[8px_8px_0_#FFD700]"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-4 pb-4 border-b-2 border-black">
+              <div>
+                <span className="tag tag-black text-[10px] mb-1.5">{currentDoc.tag}</span>
+                <h3 id="legal-modal-title" className="font-tech text-2xl sm:text-3xl text-black leading-none">
+                  {currentDoc.title}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setActiveDoc(null)}
+                aria-label="Close modal"
+                className="w-9 h-9 border-2 border-black bg-white hover:bg-yellow-300 flex items-center justify-center font-black cursor-pointer shrink-0"
+              >
+                <i className="fa-solid fa-xmark" />
+              </button>
+            </div>
+
+            <div className="space-y-4 mt-5">
+              {currentDoc.sections.map((sec, idx) => (
+                <div key={idx} className="bg-gray-50 p-4 border-2 border-black">
+                  <p className="font-tech text-sm text-red-600 mb-1">{sec.heading}</p>
+                  <p className="text-xs font-semibold text-gray-800 leading-relaxed">{sec.body}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-6 pt-4 border-t-2 border-black flex justify-between items-center text-[11px] font-bold text-gray-600">
+              <span>Placingnes Business Solutions Pvt. Ltd.</span>
+              <button
+                type="button"
+                onClick={() => setActiveDoc(null)}
+                className="btn btn-black text-xs py-2 px-5 cursor-pointer"
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </footer>
   );
 }

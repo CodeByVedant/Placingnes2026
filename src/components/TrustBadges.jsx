@@ -35,7 +35,7 @@ export default function TrustBadges() {
   ];
 
   return (
-    <section className="py-4 bg-black text-white border-y-3 border-black sticky top-0 z-40">
+    <section className="py-4 bg-black text-white border-y-3 border-black relative z-10">
       <div className="max-w-7xl mx-auto px-4">
         <div className="flex flex-wrap justify-center items-center gap-4 md:gap-8">
           {badges.map((badge, index) => (

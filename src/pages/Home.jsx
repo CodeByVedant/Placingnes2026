@@ -18,6 +18,7 @@ import Toast from '../components/Toast';
 
 export default function Home({ onMessageSent }) {
   const [showToast, setShowToast] = useState(false);
+  const [preselectedInquiry, setPreselectedInquiry] = useState(null);
 
   const handleMessageSent = () => {
     setShowToast(true);
@@ -25,6 +26,14 @@ export default function Home({ onMessageSent }) {
       setShowToast(false);
     }, 4500);
     if (onMessageSent) onMessageSent();
+  };
+
+  const handleSelectInquiry = (selection) => {
+    setPreselectedInquiry({ ...selection, key: Date.now() });
+    const contactEl = document.getElementById('contact');
+    if (contactEl) {
+      contactEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   };
 
   return (
@@ -53,7 +62,7 @@ export default function Home({ onMessageSent }) {
         <About />
 
         {/* Dual-Pillar Tech & Growth Services */}
-        <Services />
+        <Services onSelectService={(service) => handleSelectInquiry({ service })} />
 
         {/* 4-Step Battle-Tested Engineering Methodology */}
         <Process />
@@ -71,13 +80,16 @@ export default function Home({ onMessageSent }) {
         <Testimonials />
 
         {/* Transparent International Engagement Tiers */}
-        <Pricing />
+        <Pricing onSelectPlan={handleSelectInquiry} />
 
         {/* Core Engineering Leadership Team */}
         <Team />
 
         {/* Enterprise Intake with Direct Co-Founder Access */}
-        <Contact onMessageSent={handleMessageSent} />
+        <Contact
+          onMessageSent={handleMessageSent}
+          preselectedInquiry={preselectedInquiry}
+        />
       </main>
     </>
   );

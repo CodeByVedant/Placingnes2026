@@ -1,7 +1,88 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 
-export default function Services() {
+const titleToId = (title) =>
+  title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+
+const SERVICE_TO_CONTACT_OPTION = {
+  'autonomous-ai-agents': 'Autonomous AI Agents & RAG Systems',
+  'enterprise-rag-systems': 'Autonomous AI Agents & RAG Systems',
+  'custom-crm-architectures': 'CRM & ERP Enterprise Architecture',
+  'enterprise-erp-systems': 'CRM & ERP Enterprise Architecture',
+  'custom-saas-platforms': 'Custom SaaS Platform Development',
+  'ios-android-applications': 'Mobile App Development (iOS & Android)',
+  'devops-cloud-architecture': 'Cloud Infrastructure & DevOps (AWS/GCP)',
+  'full-stack-web-engineering': 'Full-Stack Web Engineering',
+  'paid-media-meta-google-ads': 'Performance Paid Media (Meta & Google Ads)',
+  'webspace-optimization-seo': 'Technical SEO & Organic Dominance',
+  'celebrity-influencer-alliances': 'Celebrity & Influencer Endorsements',
+  'high-conversion-video-ads': 'Brand, Video & Social Growth Studio',
+  'brand-identity-positioning': 'Brand, Video & Social Growth Studio',
+  'social-media-dominance': 'Brand, Video & Social Growth Studio',
+  'global-event-management': 'Full-Service Tech + Marketing Pod',
+  'funnel-optimization-cro': 'Performance Paid Media (Meta & Google Ads)'
+};
+
+export default function Services({ onSelectService }) {
   const [activeTab, setActiveTab] = useState('all');
+  const [selectedService, setSelectedService] = useState(null);
+
+  useEffect(() => {
+    if (!selectedService) return undefined;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setSelectedService(null);
+    };
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [selectedService]);
+
+  const openQuickView = async (srv) => {
+    const id = titleToId(srv.title);
+    setSelectedService({
+      ...srv,
+      id,
+      fullDesc: srv.desc,
+      metrics: [],
+      technologies: [],
+      useCases: []
+    });
+
+    try {
+      const { getServiceById } = await import('../data/servicesData');
+      const detail = getServiceById(id);
+      if (detail) {
+        setSelectedService((prev) =>
+          prev && prev.id === id
+            ? {
+                ...prev,
+                fullDesc: detail.fullDesc || prev.desc,
+                metrics: detail.metrics || [],
+                technologies: detail.technologies || [],
+                useCases: detail.useCases || []
+              }
+            : prev
+        );
+      }
+    } catch {
+      // Keep base summary if chunk load fails
+    }
+  };
+
+  const handleRequestService = () => {
+    if (!selectedService) return;
+    const mapped =
+      SERVICE_TO_CONTACT_OPTION[selectedService.id] || 'Full-Service Tech + Marketing Pod';
+    setSelectedService(null);
+    if (onSelectService) {
+      onSelectService(mapped);
+    } else {
+      document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
 
   const techServices = [
     {
@@ -227,9 +308,11 @@ export default function Services() {
         {/* Services Grid */}
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 items-stretch">
           {displayedServices.map((srv, idx) => (
-            <div
+            <button
               key={idx}
-              className="panel bg-white p-6 flex flex-col justify-between hover:translate-y-[-4px] transition-all"
+              type="button"
+              onClick={() => openQuickView(srv)}
+              className="panel bg-white p-6 flex flex-col justify-between hover:translate-y-[-4px] transition-all text-left cursor-pointer"
             >
               <div>
                 <div className="flex items-center justify-between mb-4">
@@ -259,7 +342,7 @@ export default function Services() {
               </div>
 
               {/* Key Deliverables Pill */}
-              <div className="pt-3 border-t-2 border-dashed border-gray-200 mt-auto">
+              <div className="pt-3 border-t-2 border-dashed border-gray-200 mt-auto w-full">
                 <p className="text-[10px] font-extrabold uppercase text-gray-500 mb-1.5 tracking-wider">
                   Key Deliverables:
                 </p>
@@ -272,7 +355,12 @@ export default function Services() {
                   ))}
                 </ul>
               </div>
-            </div>
+
+              <div className="mt-4 pt-3 border-t border-gray-200 w-full flex items-center justify-between text-xs font-bold text-red-600">
+                <span>Quick Overview</span>
+                <i className="fa-solid fa-up-right-from-square text-[10px]" />
+              </div>
+            </button>
           ))}
         </div>
 
@@ -293,6 +381,133 @@ export default function Services() {
         </div>
 
       </div>
+
+      {/* In-Page Service Quick-View Modal */}
+      {selectedService && (
+        <div
+          className="fixed inset-0 z-[140] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="service-modal-title"
+          onClick={() => setSelectedService(null)}
+        >
+          <div
+            className="panel-static bg-white text-black w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6 sm:p-8 border-3 border-black shadow-[8px_8px_0_#E21818]"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-4 pb-4 border-b-2 border-black">
+              <div className="flex items-center gap-3">
+                <div
+                  className="ibox w-12 h-12 shrink-0"
+                  style={{ background: selectedService.iboxBg, color: selectedService.iboxColor }}
+                >
+                  <i className={`${selectedService.icon} text-xl`} />
+                </div>
+                <div>
+                  <div className="flex items-center gap-2 mb-1">
+                    <span className="tag tag-red text-[10px]">{selectedService.badge}</span>
+                    <span className="font-tech text-xs text-black">{selectedService.vol}</span>
+                  </div>
+                  <h3 id="service-modal-title" className="font-tech text-2xl sm:text-3xl text-black leading-none">
+                    {selectedService.title}
+                  </h3>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSelectedService(null)}
+                aria-label="Close service details"
+                className="w-9 h-9 border-2 border-black bg-white hover:bg-yellow-300 flex items-center justify-center font-black cursor-pointer shrink-0"
+              >
+                <i className="fa-solid fa-xmark" />
+              </button>
+            </div>
+
+            <p className="text-xs sm:text-sm font-semibold text-gray-800 leading-relaxed mt-5">
+              {selectedService.fullDesc}
+            </p>
+
+            {selectedService.metrics.length > 0 && (
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6">
+                {selectedService.metrics.map((metric, mIdx) => (
+                  <div key={mIdx} className="bg-gray-50 border-2 border-black p-3 text-center">
+                    <p className="font-tech text-xl sm:text-2xl text-red-600 leading-none">{metric.value}</p>
+                    <p className="text-[10px] font-extrabold uppercase text-gray-600 mt-1">{metric.label}</p>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            <div className="grid sm:grid-cols-2 gap-5 mt-6">
+              <div className="bg-gray-50 p-4 border-2 border-black">
+                <p className="text-[11px] font-black uppercase text-red-600 mb-2 tracking-wider">
+                  Core Deliverables
+                </p>
+                <ul className="space-y-1.5 text-xs font-bold text-black">
+                  {selectedService.deliverables.map((item, idx) => (
+                    <li key={idx} className="flex items-center gap-2">
+                      <i className="fa-solid fa-check text-emerald-600 text-[10px]" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {selectedService.useCases.length > 0 && (
+                <div className="bg-gray-50 p-4 border-2 border-black">
+                  <p className="text-[11px] font-black uppercase text-red-600 mb-2 tracking-wider">
+                    Ideal Use Cases
+                  </p>
+                  <ul className="space-y-1.5 text-xs font-bold text-black">
+                    {selectedService.useCases.slice(0, 4).map((uc, idx) => (
+                      <li key={idx} className="flex items-center gap-2">
+                        <span className="text-red-600 text-[10px]">▸</span>
+                        <span>{uc}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+
+            {selectedService.technologies.length > 0 && (
+              <div className="mt-5">
+                <p className="text-[10px] font-black uppercase text-gray-500 mb-2 tracking-wider">
+                  Technologies &amp; Stack
+                </p>
+                <div className="flex flex-wrap gap-1.5">
+                  {selectedService.technologies.map((tech, tIdx) => (
+                    <span
+                      key={tIdx}
+                      className="text-[11px] font-bold bg-yellow-300 text-black px-2.5 py-1 border border-black"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            <div className="mt-6 pt-5 border-t-2 border-black flex flex-col sm:flex-row gap-3 justify-end">
+              <button
+                type="button"
+                onClick={() => setSelectedService(null)}
+                className="btn btn-outline text-xs py-3 px-5 cursor-pointer"
+              >
+                Close
+              </button>
+              <button
+                type="button"
+                onClick={handleRequestService}
+                className="btn btn-red text-xs py-3 px-6 cursor-pointer"
+              >
+                <span>Request {selectedService.title}</span>
+                <i className="fa-solid fa-arrow-right text-[11px]" />
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

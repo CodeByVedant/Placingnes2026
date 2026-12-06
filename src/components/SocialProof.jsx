@@ -3,6 +3,11 @@ import React, { useState, useEffect } from 'react';
 export default function SocialProof() {
   const [activeClients, setActiveClients] = useState(0);
 
+  const currentMonthYear = new Date().toLocaleDateString('en-US', {
+    month: 'long',
+    year: 'numeric'
+  });
+
   useEffect(() => {
     // Animate the counter
     const target = 47;
@@ -70,7 +75,7 @@ export default function SocialProof() {
               <i className="fa-solid fa-clock text-yellow-400 text-2xl"></i>
               <div>
                 <p className="font-tech text-lg">LIMITED AVAILABILITY</p>
-                <p className="text-sm font-semibold">Only 3 project slots available in December 2024</p>
+                <p className="text-sm font-semibold">Only 3 project slots available in {currentMonthYear}</p>
               </div>
             </div>
             <a 

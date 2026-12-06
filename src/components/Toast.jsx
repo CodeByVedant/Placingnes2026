@@ -2,7 +2,7 @@ import React from 'react';
 
 export default function Toast({
   show,
-  message = "Inquiry received! Our architects will respond within 12 hours."
+  message = "Inquiry received! Our architects will respond within 2 hours."
 }) {
   if (!show) return null;
 

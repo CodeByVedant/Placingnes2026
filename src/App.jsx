@@ -17,6 +17,7 @@ export default function App() {
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
               entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
             }
           });
         },
@@ -41,6 +42,18 @@ export default function App() {
 
         {/* Corporate Global Footer */}
         <Footer />
+
+        {/* Floating WhatsApp Quick-Chat CTA */}
+        <a
+          href="https://wa.me/918857857667?text=Hi%20Placingnes%20Team%2C%20I%20would%20like%20to%20discuss%20a%20project."
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Chat on WhatsApp"
+          className="fixed bottom-5 right-5 z-[110] inline-flex items-center gap-2.5 bg-[#25D366] text-black border-3 border-black px-4 py-3 font-black text-xs uppercase tracking-wider shadow-[4px_4px_0_#080808] hover:translate-y-[-2px] hover:shadow-[6px_6px_0_#080808] transition-all"
+        >
+          <i className="fa-brands fa-whatsapp text-xl" />
+          <span className="hidden sm:inline">WhatsApp Us</span>
+        </a>
       </div>
     </ThemeProvider>
   );

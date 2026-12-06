@@ -1,6 +1,11 @@
 import React from 'react';
 
-export default function Pricing() {
+export default function Pricing({ onSelectPlan }) {
+  const handleSelect = (e, service, budget) => {
+    if (!onSelectPlan) return;
+    e.preventDefault();
+    onSelectPlan({ service, budget });
+  };
   return (
     <section id="pricing" className="relative py-24 bg-white border-t-3 border-b-3 border-black">
       <div className="mx-auto max-w-7xl px-4 md:px-6">
@@ -67,7 +72,13 @@ export default function Pricing() {
               </ul>
             </div>
 
-            <a href="#contact" className="btn btn-outline w-full text-center block text-xs py-3.5">
+            <a
+              href="#contact"
+              onClick={(e) =>
+                handleSelect(e, 'Full-Service Tech + Marketing Pod', '$3,000 - $7,500 / month')
+              }
+              className="btn btn-outline w-full text-center block text-xs py-3.5"
+            >
               Discuss Growth Pod
             </a>
           </div>
@@ -130,7 +141,13 @@ export default function Pricing() {
               </li>
             </ul>
 
-            <a href="#contact" className="btn btn-red w-full text-center block text-sm py-4 shadow-[4px_4px_0_#FFF]">
+            <a
+              href="#contact"
+              onClick={(e) =>
+                handleSelect(e, 'Full-Service Tech + Marketing Pod', '$7,500 - $15,000 / month')
+              }
+              className="btn btn-red w-full text-center block text-sm py-4 shadow-[4px_4px_0_#FFF]"
+            >
               Apply for Dedicated Pod
             </a>
           </div>
@@ -183,7 +200,13 @@ export default function Pricing() {
               </ul>
             </div>
 
-            <a href="#contact" className="btn btn-outline w-full text-center block text-xs py-3.5">
+            <a
+              href="#contact"
+              onClick={(e) =>
+                handleSelect(e, 'Full-Service Tech + Marketing Pod', '$50,000+ Enterprise Contract')
+              }
+              className="btn btn-outline w-full text-center block text-xs py-3.5"
+            >
               Contact Enterprise Desk
             </a>
           </div>

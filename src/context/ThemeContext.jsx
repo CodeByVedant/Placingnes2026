@@ -10,19 +10,29 @@ export const useTheme = () => {
   return context;
 };
 
-export const ThemeProvider = ({ children }) => {
-  const [theme, setTheme] = useState('light');
+function getInitialTheme() {
+  try {
+    return localStorage.getItem('placingnes-theme') || 'light';
+  } catch {
+    return 'light';
+  }
+}
 
-  // Load theme from localStorage on mount
+export const ThemeProvider = ({ children }) => {
+  const [theme, setTheme] = useState(getInitialTheme);
+
+  // Sync theme attribute on mount
   useEffect(() => {
-    const savedTheme = localStorage.getItem('placingnes-theme') || 'light';
-    setTheme(savedTheme);
-    document.documentElement.setAttribute('data-theme', savedTheme);
-  }, []);
+    document.documentElement.setAttribute('data-theme', theme);
+  }, [theme]);
 
   const changeTheme = (newTheme) => {
     setTheme(newTheme);
-    localStorage.setItem('placingnes-theme', newTheme);
+    try {
+      localStorage.setItem('placingnes-theme', newTheme);
+    } catch {
+      // Ignore storage errors in restricted contexts
+    }
     document.documentElement.setAttribute('data-theme', newTheme);
   };
 
