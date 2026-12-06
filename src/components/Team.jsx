@@ -29,23 +29,23 @@ const CO_FOUNDER = {
 const TEAM_MEMBERS = [
   {
     name: 'Satyam Sawant',
-    role: 'CTO & Team Lead',
-    displayRole: 'CTO & Team Lead',
-    badge: 'CHIEF TECHNOLOGY OFFICER & ENGINEERING LEAD',
+    role: 'CTO',
+    displayRole: 'Chief Technology Officer (CTO)',
+    badge: 'CHIEF TECHNOLOGY OFFICER',
     tagColor: 'bg-red-600 text-white border-black',
     accentColor: '#E21818',
     primaryIcon: 'fa-solid fa-crown',
     roleIcons: [
-      { icon: 'fa-solid fa-crown', label: 'CTO & Team Lead' },
-      { icon: 'fa-solid fa-users-gear', label: 'Engineering Leadership' },
+      { icon: 'fa-solid fa-crown', label: 'Chief Technology Officer' },
+      { icon: 'fa-solid fa-users-gear', label: 'Engineering Governance' },
       { icon: 'fa-solid fa-layer-group', label: 'Full Stack Architecture' },
       { icon: 'fa-solid fa-code-branch', label: 'Technical Strategy' }
     ],
-    bio: 'Leads the entire engineering team as CTO, architecting scalable full-stack systems, managing technical roadmaps, and overseeing all development operations from frontend to backend infrastructure.',
+    bio: 'Leads overall technology vision and engineering operations as Chief Technology Officer, architecting scalable full-stack systems, governing technical roadmaps, and overseeing delivery from frontend to cloud infrastructure.',
     skillGroups: [
       {
-        title: 'Leadership & Architecture',
-        skills: ['Technical Leadership', 'Team Management', 'System Architecture', 'Code Review & Mentoring', 'Sprint Planning', 'Technical Strategy']
+        title: 'CTO Leadership & Architecture',
+        skills: ['Technical Governance', 'System Architecture', 'Engineering Strategy', 'Code Quality Standards', 'Delivery Oversight']
       },
       {
         title: 'Full Stack Development',
@@ -54,6 +54,126 @@ const TEAM_MEMBERS = [
       {
         title: 'DevOps & Infrastructure',
         skills: ['Docker', 'AWS/GCP', 'CI/CD Pipelines', 'Microservices', 'API Design', 'Performance Optimization']
+      }
+    ]
+  },
+  {
+    name: 'Aditya Yadav',
+    role: 'Technical Lead',
+    displayRole: 'Technical Lead & Full Stack Developer',
+    badge: 'TECHNICAL LEAD · FULL-TIME',
+    tagColor: 'bg-indigo-600 text-white border-black',
+    accentColor: '#4F46E5',
+    primaryIcon: 'fa-solid fa-code-branch',
+    roleIcons: [
+      { icon: 'fa-solid fa-code-branch', label: 'Technical Lead' },
+      { icon: 'fa-solid fa-layer-group', label: 'End-to-End Full Stack' },
+      { icon: 'fa-solid fa-database', label: 'APIs & Databases' },
+      { icon: 'fa-solid fa-list-check', label: 'Sprint Execution & Reviews' }
+    ],
+    bio: 'Serves as Technical Lead and full-time Full Stack Developer, driving end-to-end web application modules, RESTful API and database integrations, sprint planning, code reviews, and live production delivery.',
+    skillGroups: [
+      {
+        title: 'Technical Leadership & Delivery',
+        skills: ['Technical Lead', 'Sprint Planning', 'Code Reviews', 'Git & GitHub Workflows', 'Live Production Ownership']
+      },
+      {
+        title: 'Full-Stack Development',
+        skills: ['End-to-End Web Modules', 'Scalable Front-End UI', 'Back-End Services', 'State & Error Handling']
+      },
+      {
+        title: 'APIs, Databases & QA',
+        skills: ['RESTful APIs', 'Structured Databases', 'Endpoint & UI Verification', 'Debugging & Testing']
+      }
+    ]
+  },
+  {
+    name: 'Vansh Paste',
+    role: 'AI Software Developer',
+    displayRole: 'AI Software Developer',
+    badge: 'AI SOFTWARE ENGINEERING',
+    tagColor: 'bg-purple-600 text-white border-black',
+    accentColor: '#7C3AED',
+    primaryIcon: 'fa-solid fa-robot',
+    roleIcons: [
+      { icon: 'fa-solid fa-robot', label: 'AI Software Development' },
+      { icon: 'fa-solid fa-brain', label: 'Model APIs & Prompts' },
+      { icon: 'fa-solid fa-gears', label: 'Automation Workflows' },
+      { icon: 'fa-solid fa-code', label: 'Backend & App Modules' }
+    ],
+    bio: 'Full-time AI Software Developer specializing in designing and integrating AI-powered software features, automation workflows, model APIs, and intelligent application modules across live production systems.',
+    skillGroups: [
+      {
+        title: 'AI Systems & Workflows',
+        skills: ['AI Feature Integration', 'Automation Workflows', 'Intelligent App Modules', 'Prompt & Output Handling']
+      },
+      {
+        title: 'Model APIs & Data Pipelines',
+        skills: ['AI Model API Integration', 'Data Preprocessing', 'Edge-Case & Reliability Testing', 'Structured Pipelines']
+      },
+      {
+        title: 'Backend & Application Engineering',
+        skills: ['Application Logic', 'Data Handling', 'Endpoint Verification', 'Bug Fixing', 'Git & GitHub']
+      }
+    ]
+  },
+  {
+    name: 'Vedant Sawant',
+    role: 'MERN Stack Developer',
+    displayRole: 'MERN Stack Developer',
+    badge: 'MERN STACK ENGINEERING',
+    tagColor: 'bg-emerald-600 text-white border-black',
+    accentColor: '#059669',
+    primaryIcon: 'fa-solid fa-layer-group',
+    roleIcons: [
+      { icon: 'fa-solid fa-layer-group', label: 'MERN Stack' },
+      { icon: 'fa-brands fa-react', label: 'React.js Front-End' },
+      { icon: 'fa-brands fa-node-js', label: 'Node.js & Express' },
+      { icon: 'fa-solid fa-database', label: 'MongoDB & SQL' }
+    ],
+    bio: 'Full-time MERN Stack Developer building and maintaining scalable web applications with MongoDB, Express.js, React.js, and Node.js, delivering responsive interfaces and reliable REST API integrations.',
+    skillGroups: [
+      {
+        title: 'MERN & Front-End UI',
+        skills: ['React.js', 'Reusable UI Components', 'State & Error Handling', 'JavaScript (ES6+)', 'Tailwind CSS']
+      },
+      {
+        title: 'Backend & API Integration',
+        skills: ['Node.js', 'Express.js', 'RESTful Backend APIs', 'Postman Verification', 'Live Production Modules']
+      },
+      {
+        title: 'Databases & Version Control',
+        skills: ['MongoDB', 'Relational & NoSQL Schemas', 'Bug Fixing', 'Git & GitHub Workflows']
+      }
+    ]
+  },
+  {
+    name: 'Sahil Dhobale',
+    role: 'App Developer',
+    displayRole: 'Mobile App Developer',
+    badge: 'MOBILE APP ENGINEERING',
+    tagColor: 'bg-blue-600 text-white border-black',
+    accentColor: '#2563EB',
+    primaryIcon: 'fa-solid fa-mobile-screen-button',
+    roleIcons: [
+      { icon: 'fa-solid fa-mobile-screen-button', label: 'Mobile App Development' },
+      { icon: 'fa-solid fa-route', label: 'Navigation & UI Flows' },
+      { icon: 'fa-solid fa-plug', label: 'API & State Integration' },
+      { icon: 'fa-solid fa-wand-magic-sparkles', label: 'UI Polish & QA' }
+    ],
+    bio: 'Full-time Mobile App Developer building responsive mobile application screens, navigation flows, RESTful API integrations, and reliable offline/edge-state handling for production client deliverables.',
+    skillGroups: [
+      {
+        title: 'Mobile UI & Navigation',
+        skills: ['Responsive Mobile Screens', 'Navigation Flows', 'Mobile User Interfaces', 'Device UI Responsiveness']
+      },
+      {
+        title: 'API & State Management',
+        skills: ['RESTful Backend APIs', 'Application State Management', 'Loading & Error States', 'Offline & Edge-State Handling']
+      },
+      {
+        title: 'Quality & Production Delivery',
+        skills: ['Debugging & UI Polish', 'Feature Iterations', 'Client Mobile Deliverables', 'Git & GitHub Workflows']
       }
     ]
   },
@@ -88,92 +208,32 @@ const TEAM_MEMBERS = [
     ]
   },
   {
-    name: 'Vedant Sawant',
-    role: 'Full Stack Developer Intern',
-    displayRole: 'Full Stack Developer Intern',
-    badge: 'EMERGING FULL STACK TALENT',
-    tagColor: 'bg-emerald-600 text-white border-black',
-    accentColor: '#059669',
-    primaryIcon: 'fa-solid fa-rocket',
-    roleIcons: [
-      { icon: 'fa-solid fa-rocket', label: 'Intern / Sprint Agility' },
-      { icon: 'fa-solid fa-code-branch', label: 'Full Stack Workflows' },
-      { icon: 'fa-solid fa-bolt', label: 'Rapid Feature Delivery' },
-      { icon: 'fa-solid fa-bug', label: 'QA & Test Integration' }
-    ],
-    bio: 'Develops modular frontend components, integrates backend REST APIs, assists in test automation, and actively ships features in bi-weekly agile development cycles.',
-    skillGroups: [
-      {
-        title: 'Frontend & UI Core',
-        skills: ['JavaScript (ES6+)', 'React.js', 'HTML5 & Modern CSS', 'Tailwind CSS', 'Responsive Layouts']
-      },
-      {
-        title: 'Backend Integration & APIs',
-        skills: ['Node.js Basics', 'Express.js', 'REST API Consumption', 'CRUD Pipelines', 'Postman Testing']
-      },
-      {
-        title: 'Databases & Workflows',
-        skills: ['MongoDB', 'MySQL', 'Firebase Firestore', 'Git & GitHub Workflows', 'Agile Standups']
-      }
-    ]
-  },
-  {
-    name: 'Vansh Paste',
-    role: 'Cyber Analyst & Developer',
-    displayRole: 'Cyber Analyst & Developer',
-    badge: 'CYBERSECURITY & DEVELOPMENT',
-    tagColor: 'bg-purple-600 text-white border-black',
-    accentColor: '#7C3AED',
-    primaryIcon: 'fa-solid fa-shield-halved',
-    roleIcons: [
-      { icon: 'fa-solid fa-shield-halved', label: 'Cybersecurity' },
-      { icon: 'fa-solid fa-bug-slash', label: 'Vulnerability Analysis' },
-      { icon: 'fa-solid fa-code', label: 'Secure Development' },
-      { icon: 'fa-solid fa-lock', label: 'Security Compliance' }
-    ],
-    bio: 'Specializes in cybersecurity analysis, penetration testing, and secure application development. Ensures all systems meet security compliance standards while actively contributing to development sprints.',
-    skillGroups: [
-      {
-        title: 'Cybersecurity & Analysis',
-        skills: ['Penetration Testing', 'Vulnerability Assessment', 'Security Audits', 'OWASP Standards', 'Threat Modeling', 'Incident Response']
-      },
-      {
-        title: 'Secure Development',
-        skills: ['Python', 'Node.js', 'Security Automation', 'API Security', 'Authentication Systems', 'Encryption Protocols']
-      },
-      {
-        title: 'Tools & Compliance',
-        skills: ['Burp Suite', 'Metasploit', 'Wireshark', 'Nmap', 'GDPR & ISO 27001', 'Security Documentation']
-      }
-    ]
-  },
-  {
     name: 'Arnold Philip',
-    role: 'Human Resources - HR',
-    displayRole: 'Human Resources - Payrolls, Onboarding & Client Relations',
-    badge: 'HR & BUSINESS OPERATIONS',
+    role: 'Sales & Operations',
+    displayRole: 'Sales & Operations',
+    badge: 'SALES & OPERATIONS',
     tagColor: 'bg-orange-600 text-white border-black',
     accentColor: '#EA580C',
-    primaryIcon: 'fa-solid fa-user-tie',
+    primaryIcon: 'fa-solid fa-briefcase',
     roleIcons: [
-      { icon: 'fa-solid fa-user-tie', label: 'Human Resources' },
-      { icon: 'fa-solid fa-money-bill-wave', label: 'Payroll Management' },
+      { icon: 'fa-solid fa-briefcase', label: 'Sales & Operations' },
+      { icon: 'fa-solid fa-chart-line', label: 'Pipeline & Revenue Ops' },
       { icon: 'fa-solid fa-handshake', label: 'Client Relations' },
-      { icon: 'fa-solid fa-phone', label: 'Cold Calling & Outreach' }
+      { icon: 'fa-solid fa-phone', label: 'Outreach & Coordination' }
     ],
-    bio: 'Manages all HR operations including payroll processing, employee onboarding, and serves as the primary liaison for client outreach. Works directly with Co-Founder Rudravanshi Manyar on cold calls, email campaigns, and client relationship management.',
+    bio: 'Leads full-time Sales & Operations, managing client outreach, lead qualification, sales pipeline coordination, and day-to-day operational workflows alongside executive leadership.',
     skillGroups: [
       {
-        title: 'HR & Payroll Operations',
-        skills: ['Payroll Processing', 'Employee Onboarding', 'Benefits Administration', 'HR Compliance', 'Performance Reviews', 'Contract Management']
-      },
-      {
-        title: 'Client Relations & Outreach',
-        skills: ['Cold Calling', 'Email Campaigns', 'Client Follow-ups', 'CRM Management', 'Lead Qualification', 'Appointment Setting']
+        title: 'Sales & Client Outreach',
+        skills: ['Client Relations', 'Lead Qualification', 'Outbound Outreach', 'Pipeline Management', 'Appointment Setting']
       },
       {
         title: 'Business Operations',
-        skills: ['MS Office Suite', 'Google Workspace', 'HRMS Software', 'Communication Skills', 'Stakeholder Management', 'Documentation']
+        skills: ['Operational Workflows', 'Process Coordination', 'Stakeholder Management', 'Cross-Team Execution', 'Reporting & Follow-ups']
+      },
+      {
+        title: 'Tools & Execution',
+        skills: ['CRM Management', 'Google Workspace', 'MS Office Suite', 'Documentation', 'Client Onboarding']
       }
     ]
   }
@@ -193,7 +253,7 @@ export default function Team() {
             MEET OUR <span className="bg-red-600 text-white px-3 py-1 border-2 border-black inline-block -rotate-1">CORE TEAM</span>
           </h2>
           <p className="text-gray-700 font-bold text-sm sm:text-base mt-4 max-w-2xl mx-auto">
-            Led by our Co-Founder and CTO, our diverse team includes full-stack engineers, mobile specialists, cybersecurity experts, and HR professionals dedicated to delivering enterprise-grade solutions.
+            Led by our Co-Founder, CTO, and Technical Lead, our full-time team includes AI software engineers, MERN &amp; full-stack developers, mobile app specialists, and sales &amp; operations leaders dedicated to delivering enterprise-grade solutions.
           </p>
         </div>
 
@@ -258,7 +318,7 @@ export default function Team() {
           </div>
         </div>
 
-        {/* 2 BOXES SIDE BY SIDE ON BIG SCREEN (Parag, Satyam, Kunaal, Vedant) */}
+        {/* 2 BOXES SIDE BY SIDE ON BIG SCREEN */}
         <div className="grid md:grid-cols-2 gap-8">
           {TEAM_MEMBERS.map((member, idx) => (
             <div
@@ -348,7 +408,7 @@ export default function Team() {
               <div className="pt-4 mt-5 border-t border-gray-200 flex items-center justify-between text-[11px] font-bold text-gray-600">
                 <span className="flex items-center gap-1.5">
                   <span className="w-2 h-2 rounded-full bg-emerald-500 inline-block animate-pulse" />
-                  <span>Active Sprint Contributor</span>
+                  <span>Active Full-Time Contributor</span>
                 </span>
                 <span className="uppercase text-[10px] font-black text-gray-400">Placingnes Pod</span>
               </div>

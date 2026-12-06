@@ -1,18 +1,50 @@
 import React, { useState } from 'react';
 
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const PHONE_REGEX = /^[+\d\s().-]{7,30}$/;
+
+const INITIAL_FORM_DATA = {
+  name: '',
+  email: '',
+  company: '',
+  phone: '',
+  service: '',
+  budget: '',
+  timezone: '',
+  ndaRequired: false,
+  message: '',
+  botcheck: ''
+};
+
+function validateForm(data) {
+  const errors = {};
+  const trimmedName = data.name.trim();
+  const trimmedEmail = data.email.trim();
+  const trimmedPhone = data.phone.trim();
+  const trimmedMessage = data.message.trim();
+
+  if (trimmedName.length < 2) {
+    errors.name = 'Please enter your full name (at least 2 characters).';
+  }
+  if (!EMAIL_REGEX.test(trimmedEmail)) {
+    errors.email = 'Please enter a valid work email address.';
+  }
+  if (trimmedPhone && !PHONE_REGEX.test(trimmedPhone)) {
+    errors.phone = 'Please enter a valid phone or WhatsApp number.';
+  }
+  if (trimmedMessage.length < 15) {
+    errors.message = 'Please describe your project scope (at least 15 characters).';
+  }
+
+  return errors;
+}
+
 export default function Contact({ onMessageSent }) {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    company: '',
-    phone: '',
-    service: '',
-    budget: '',
-    timezone: '',
-    ndaRequired: false,
-    message: ''
-  });
+  const [formData, setFormData] = useState(INITIAL_FORM_DATA);
+  const [fieldErrors, setFieldErrors] = useState({});
   const [error, setError] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submittedSuccess, setSubmittedSuccess] = useState(false);
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
@@ -20,29 +52,121 @@ export default function Contact({ onMessageSent }) {
       ...prev,
       [name]: type === 'checkbox' ? checked : value
     }));
+    if (fieldErrors[name]) {
+      setFieldErrors((prev) => {
+        const next = { ...prev };
+        delete next[name];
+        return next;
+      });
+    }
     if (error) setError('');
+    if (submittedSuccess) setSubmittedSuccess(false);
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
-      setError('⚡ Please fill in all required fields (Name, Work Email, and Project Details)!');
+    if (isSubmitting) return;
+
+    // Silent honeypot check
+    if (formData.botcheck.trim()) {
+      setFormData(INITIAL_FORM_DATA);
+      setSubmittedSuccess(true);
+      if (onMessageSent) onMessageSent();
       return;
     }
 
-    setFormData({
-      name: '',
-      email: '',
-      company: '',
-      phone: '',
-      service: '',
-      budget: '',
-      timezone: '',
-      ndaRequired: false,
-      message: ''
-    });
+    const validationErrors = validateForm(formData);
+    if (Object.keys(validationErrors).length > 0) {
+      setFieldErrors(validationErrors);
+      setError('⚡ Please review the highlighted fields before submitting.');
+      return;
+    }
+
+    setIsSubmitting(true);
     setError('');
-    if (onMessageSent) onMessageSent();
+    setFieldErrors({});
+    setSubmittedSuccess(false);
+
+    const payload = {
+      name: formData.name.trim(),
+      email: formData.email.trim(),
+      company: formData.company.trim(),
+      phone: formData.phone.trim(),
+      service: formData.service,
+      budget: formData.budget,
+      timezone: formData.timezone,
+      ndaRequired: formData.ndaRequired,
+      message: formData.message.trim(),
+      botcheck: formData.botcheck
+    };
+
+    try {
+      const web3FormsKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
+      let response;
+
+      if (web3FormsKey) {
+        response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json'
+          },
+          body: JSON.stringify({
+            access_key: web3FormsKey,
+            subject: `New Project Inquiry: ${payload.name}${payload.company ? ` (${payload.company})` : ''}`,
+            from_name: 'Placingnes Website',
+            name: payload.name,
+            email: payload.email,
+            company: payload.company || 'Not provided',
+            phone: payload.phone || 'Not provided',
+            service: payload.service || 'Not selected',
+            budget: payload.budget || 'Not selected',
+            timezone: payload.timezone || 'Not specified',
+            nda_required: payload.ndaRequired ? 'Yes' : 'No',
+            message: payload.message
+          })
+        });
+      } else {
+        const endpoint = import.meta.env.VITE_CONTACT_ENDPOINT || '/api/contact';
+        response = await fetch(endpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json'
+          },
+          body: JSON.stringify(payload)
+        });
+      }
+
+      let data = null;
+      try {
+        data = await response.json();
+      } catch {
+        data = null;
+      }
+
+      if (!response.ok || (data && data.success === false)) {
+        if (data?.fieldErrors && typeof data.fieldErrors === 'object') {
+          setFieldErrors(data.fieldErrors);
+        }
+        throw new Error(
+          data?.error ||
+            data?.message ||
+            'Unable to send your request right now. Please email rudravanshi@placingnes.com directly.'
+        );
+      }
+
+      setFormData(INITIAL_FORM_DATA);
+      setSubmittedSuccess(true);
+      if (onMessageSent) onMessageSent();
+    } catch (err) {
+      setError(
+        err?.message ||
+          'Network error while sending your request. Please try again or email rudravanshi@placingnes.com directly.'
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -202,6 +326,18 @@ export default function Contact({ onMessageSent }) {
           {/* Right Column: High-Trust Enterprise Intake Form (7 cols) */}
           <div className="lg:col-span-7 panel bg-white p-8 md:p-10 shadow-[6px_6px_0_#080808] border-3 border-black">
             <form onSubmit={handleSubmit} noValidate>
+              {/* Hidden spam honeypot field */}
+              <input
+                type="text"
+                name="botcheck"
+                value={formData.botcheck}
+                onChange={handleChange}
+                className="hidden"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+              />
+
               <div className="grid gap-5 sm:grid-cols-2">
                 <div>
                   <label htmlFor="name" className="text-xs font-black uppercase text-gray-900 block mb-1.5 tracking-wider">
@@ -212,11 +348,16 @@ export default function Contact({ onMessageSent }) {
                     name="name"
                     type="text"
                     required
+                    maxLength={100}
                     value={formData.name}
                     onChange={handleChange}
-                    className="cinput"
+                    aria-invalid={Boolean(fieldErrors.name)}
+                    className={`cinput ${fieldErrors.name ? 'border-red-600' : ''}`}
                     placeholder="e.g. Alex Morgan"
                   />
+                  {fieldErrors.name && (
+                    <p className="mt-1 text-[11px] font-bold text-red-600">{fieldErrors.name}</p>
+                  )}
                 </div>
 
                 <div>
@@ -228,11 +369,16 @@ export default function Contact({ onMessageSent }) {
                     name="email"
                     type="email"
                     required
+                    maxLength={254}
                     value={formData.email}
                     onChange={handleChange}
-                    className="cinput"
+                    aria-invalid={Boolean(fieldErrors.email)}
+                    className={`cinput ${fieldErrors.email ? 'border-red-600' : ''}`}
                     placeholder="alex@company.com"
                   />
+                  {fieldErrors.email && (
+                    <p className="mt-1 text-[11px] font-bold text-red-600">{fieldErrors.email}</p>
+                  )}
                 </div>
 
                 <div>
@@ -243,6 +389,7 @@ export default function Contact({ onMessageSent }) {
                     id="company"
                     name="company"
                     type="text"
+                    maxLength={120}
                     value={formData.company}
                     onChange={handleChange}
                     className="cinput"
@@ -258,11 +405,16 @@ export default function Contact({ onMessageSent }) {
                     id="phone"
                     name="phone"
                     type="tel"
+                    maxLength={30}
                     value={formData.phone}
                     onChange={handleChange}
-                    className="cinput"
+                    aria-invalid={Boolean(fieldErrors.phone)}
+                    className={`cinput ${fieldErrors.phone ? 'border-red-600' : ''}`}
                     placeholder="+1 (555) 000-0000"
                   />
+                  {fieldErrors.phone && (
+                    <p className="mt-1 text-[11px] font-bold text-red-600">{fieldErrors.phone}</p>
+                  )}
                 </div>
 
                 <div>
@@ -310,6 +462,27 @@ export default function Contact({ onMessageSent }) {
                 </div>
 
                 <div className="sm:col-span-2">
+                  <label htmlFor="timezone" className="text-xs font-black uppercase text-gray-900 block mb-1.5 tracking-wider">
+                    Preferred Call Timezone
+                  </label>
+                  <select
+                    id="timezone"
+                    name="timezone"
+                    value={formData.timezone}
+                    onChange={handleChange}
+                    className="cinput appearance-none cursor-pointer text-xs font-bold"
+                  >
+                    <option value="">Select preferred timezone…</option>
+                    <option>US Eastern (EST / EDT)</option>
+                    <option>US Pacific (PST / PDT)</option>
+                    <option>UK &amp; Europe (GMT / CET)</option>
+                    <option>UAE / Middle East (GST)</option>
+                    <option>India (IST)</option>
+                    <option>APAC / Singapore / Australia</option>
+                  </select>
+                </div>
+
+                <div className="sm:col-span-2">
                   <label htmlFor="message" className="text-xs font-black uppercase text-gray-900 block mb-1.5 tracking-wider">
                     Project Scope &amp; Growth Objectives *
                   </label>
@@ -318,11 +491,16 @@ export default function Contact({ onMessageSent }) {
                     name="message"
                     rows={4}
                     required
+                    maxLength={3000}
                     value={formData.message}
                     onChange={handleChange}
-                    className="cinput resize-y text-xs font-medium"
+                    aria-invalid={Boolean(fieldErrors.message)}
+                    className={`cinput resize-y text-xs font-medium ${fieldErrors.message ? 'border-red-600' : ''}`}
                     placeholder="Briefly describe your product, current tech stack, revenue goals, and target timeline…"
                   />
+                  {fieldErrors.message && (
+                    <p className="mt-1 text-[11px] font-bold text-red-600">{fieldErrors.message}</p>
+                  )}
                 </div>
 
                 {/* Mutual NDA Checkbox */}
@@ -342,18 +520,42 @@ export default function Contact({ onMessageSent }) {
               </div>
 
               {error && (
-                <div className="mt-4 p-3 bg-red-100 border-2 border-red-600 text-red-800 font-bold text-xs flex items-center gap-2">
+                <div
+                  role="alert"
+                  className="mt-4 p-3 bg-red-100 border-2 border-red-600 text-red-800 font-bold text-xs flex items-center gap-2"
+                >
                   <i className="fa-solid fa-triangle-exclamation" />
                   <span>{error}</span>
                 </div>
               )}
 
+              {submittedSuccess && (
+                <div
+                  role="status"
+                  className="mt-4 p-3.5 bg-emerald-50 border-2 border-emerald-600 text-emerald-900 font-bold text-xs flex items-center gap-2"
+                >
+                  <i className="fa-solid fa-circle-check text-emerald-600 text-sm" />
+                  <span>
+                    Thank you! Your strategy request has been sent. Our architects will respond within 12 hours.
+                  </span>
+                </div>
+              )}
+
               <button
                 type="submit"
-                className="btn btn-red mt-6 w-full text-sm py-4 shadow-[4px_4px_0_#080808]"
+                disabled={isSubmitting}
+                className="btn btn-red mt-6 w-full text-sm py-4 shadow-[4px_4px_0_#080808] disabled:opacity-60 disabled:cursor-not-allowed"
               >
-                <span>Submit Strategy Request // 12h Response Guarantee</span>
-                <i className="fa-solid fa-paper-plane" />
+                <span>
+                  {isSubmitting
+                    ? 'Sending Strategy Request…'
+                    : 'Submit Strategy Request // 12h Response Guarantee'}
+                </span>
+                <i
+                  className={`fa-solid ${
+                    isSubmitting ? 'fa-spinner fa-spin' : 'fa-paper-plane'
+                  }`}
+                />
               </button>
             </form>
           </div>
