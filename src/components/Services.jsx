@@ -1,10 +1,4 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
-
-// Helper function to convert title to URL-friendly ID
-const titleToId = (title) => {
-  return title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
-};
 
 export default function Services() {
   const [activeTab, setActiveTab] = useState('all');
@@ -233,10 +227,9 @@ export default function Services() {
         {/* Services Grid */}
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 items-stretch">
           {displayedServices.map((srv, idx) => (
-            <Link
+            <div
               key={idx}
-              to={`/service/${titleToId(srv.title)}`}
-              className="panel bg-white p-6 flex flex-col justify-between hover:translate-y-[-4px] transition-all cursor-pointer"
+              className="panel bg-white p-6 flex flex-col justify-between hover:translate-y-[-4px] transition-all"
             >
               <div>
                 <div className="flex items-center justify-between mb-4">
@@ -279,14 +272,7 @@ export default function Services() {
                   ))}
                 </ul>
               </div>
-
-              {/* View Details Link */}
-              <div className="mt-4 pt-3 border-t border-gray-200">
-                <span className="text-xs font-bold text-red-600 flex items-center gap-1">
-                  View Details <i className="fa-solid fa-arrow-right text-[10px]"></i>
-                </span>
-              </div>
-            </Link>
+            </div>
           ))}
         </div>
 
