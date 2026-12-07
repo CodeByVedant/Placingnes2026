@@ -78,8 +78,7 @@ export default function Footer() {
   const currentDoc = activeDoc ? LEGAL_DOCS[activeDoc] : null;
   return (
     <footer
-      style={{ background: 'var(--red)', borderTop: '6px solid var(--black)' }}
-      className="py-12 md:py-16 text-black relative z-10"
+      className="py-12 md:py-16 text-white relative z-10 bg-black border-t-4 border-red-600"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 md:px-8">
 
@@ -93,10 +92,10 @@ export default function Footer() {
             <span className="tag tag-black text-[10px] sm:text-[11px] font-black inline-block w-fit">
               GLOBAL TECH &amp; GROWTH STUDIO
             </span>
-            <p className="text-[11px] sm:text-xs text-black/90 font-medium leading-relaxed max-w-xs">
+            <p className="text-[11px] sm:text-xs text-white/80 font-medium leading-relaxed max-w-xs">
               Engineering autonomous AI systems, custom SaaS, and enterprise mobile apps paired with high-performance international digital marketing.
             </p>
-            <div className="text-[10px] sm:text-[11px] font-bold text-black/80 space-y-1">
+            <div className="text-[10px] sm:text-[11px] font-bold text-white/70 space-y-1">
               <p>📍 Global HQ: Mumbai, India</p>
               <p>🌍 US · UK · UAE · APAC</p>
             </div>
@@ -104,57 +103,57 @@ export default function Footer() {
 
           {/* Col 2: Pillar 1 - Tech Engineering */}
           <div className="break-words">
-            <p className="font-tech text-base sm:text-lg text-black mb-3">AI &amp; Tech Systems</p>
-            <ul className="space-y-1.5 text-[10px] sm:text-[11px] uppercase font-extrabold text-black/90">
-              <li><a href="#services" className="hover:underline decoration-2 inline-block">Autonomous AI Agents</a></li>
-              <li><a href="#services" className="hover:underline decoration-2 inline-block">Enterprise RAG Systems</a></li>
-              <li><a href="#services" className="hover:underline decoration-2 inline-block">Custom CRM &amp; ERP</a></li>
-              <li><a href="#services" className="hover:underline decoration-2 inline-block">Multi-Tenant SaaS</a></li>
-              <li><a href="#services" className="hover:underline decoration-2 inline-block">iOS &amp; Android Apps</a></li>
-              <li><a href="#services" className="hover:underline decoration-2 inline-block">DevOps &amp; Cloud</a></li>
+            <p className="font-tech text-base sm:text-lg text-white mb-3">AI &amp; Tech Systems</p>
+            <ul className="space-y-1.5 text-[10px] sm:text-[11px] uppercase font-extrabold text-white/80">
+              <li><a href="#services" className="hover:text-red-500 hover:underline decoration-2 inline-block transition-colors">Autonomous AI Agents</a></li>
+              <li><a href="#services" className="hover:text-red-500 hover:underline decoration-2 inline-block transition-colors">Enterprise RAG Systems</a></li>
+              <li><a href="#services" className="hover:text-red-500 hover:underline decoration-2 inline-block transition-colors">Custom CRM &amp; ERP</a></li>
+              <li><a href="#services" className="hover:text-red-500 hover:underline decoration-2 inline-block transition-colors">Multi-Tenant SaaS</a></li>
+              <li><a href="#services" className="hover:text-red-500 hover:underline decoration-2 inline-block transition-colors">iOS &amp; Android Apps</a></li>
+              <li><a href="#services" className="hover:text-red-500 hover:underline decoration-2 inline-block transition-colors">DevOps &amp; Cloud</a></li>
             </ul>
           </div>
 
           {/* Col 3: Pillar 2 - Growth & Marketing */}
           <div className="break-words">
-            <p className="font-tech text-base sm:text-lg text-black mb-3">Growth &amp; Marketing</p>
-            <ul className="space-y-1.5 text-[10px] sm:text-[11px] uppercase font-extrabold text-black/90">
-              <li><a href="#services" className="hover:underline decoration-2 inline-block">Paid Media</a></li>
-              <li><a href="#services" className="hover:underline decoration-2 inline-block">Technical SEO</a></li>
-              <li><a href="#services" className="hover:underline decoration-2 inline-block">Celebrity Endorsements</a></li>
-              <li><a href="#services" className="hover:underline decoration-2 inline-block">Video Production</a></li>
-              <li><a href="#services" className="hover:underline decoration-2 inline-block">Brand Identity</a></li>
-              <li><a href="#services" className="hover:underline decoration-2 inline-block">CRO &amp; Funnels</a></li>
+            <p className="font-tech text-base sm:text-lg text-white mb-3">Growth &amp; Marketing</p>
+            <ul className="space-y-1.5 text-[10px] sm:text-[11px] uppercase font-extrabold text-white/80">
+              <li><a href="#services" className="hover:text-red-500 hover:underline decoration-2 inline-block transition-colors">Paid Media</a></li>
+              <li><a href="#services" className="hover:text-red-500 hover:underline decoration-2 inline-block transition-colors">Technical SEO</a></li>
+              <li><a href="#services" className="hover:text-red-500 hover:underline decoration-2 inline-block transition-colors">Celebrity Endorsements</a></li>
+              <li><a href="#services" className="hover:text-red-500 hover:underline decoration-2 inline-block transition-colors">Video Production</a></li>
+              <li><a href="#services" className="hover:text-red-500 hover:underline decoration-2 inline-block transition-colors">Brand Identity</a></li>
+              <li><a href="#services" className="hover:text-red-500 hover:underline decoration-2 inline-block transition-colors">CRO &amp; Funnels</a></li>
             </ul>
           </div>
 
           {/* Col 4: Executive Escalation & Legal */}
           <div className="break-words">
-            <p className="font-tech text-base sm:text-lg text-black mb-3">Executive Desk</p>
+            <p className="font-tech text-base sm:text-lg text-white mb-3">Executive Desk</p>
             <div className="space-y-2 text-xs font-bold mb-4">
-              <p className="text-black/80 text-[11px]">Co-Founder &amp; Tech Lead:</p>
+              <p className="text-white/70 text-[11px]">Co-Founder &amp; Tech Lead:</p>
               <a
                 href="mailto:rudravanshi@placingnes.com"
-                className="block text-white bg-black px-2.5 py-2 border-2 border-black hover:bg-yellow-400 hover:text-black transition-colors break-all text-[11px]"
+                className="block text-black bg-white px-2.5 py-2 border-2 border-white hover:bg-red-600 hover:text-white hover:border-red-600 transition-colors break-all text-[11px]"
               >
                 rudravanshi@placingnes.com
               </a>
               <a 
                 href="tel:+918857857667"
-                className="block text-[10px] sm:text-[11px] text-black/80 hover:text-black hover:underline"
+                className="block text-[10px] sm:text-[11px] text-white/70 hover:text-white hover:underline transition-colors"
               >
                 📞 +91 88 57 85 76 67
               </a>
             </div>
 
-            <p className="text-[10px] font-black uppercase text-black mb-2">Connect</p>
+            <p className="text-[10px] font-black uppercase text-white/70 mb-2">Connect</p>
             <div className="flex flex-wrap gap-2 footer-social">
               <a
                 href="https://www.linkedin.com/company/placingnes/"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
-                className="w-9 h-9 bg-white text-black border-2 border-black flex items-center justify-center hover:bg-black hover:text-white transition-colors"
+                className="w-9 h-9 bg-white text-black border-2 border-white flex items-center justify-center hover:bg-red-600 hover:text-white hover:border-red-600 transition-colors"
               >
                 <i className="fa-brands fa-linkedin-in text-sm" />
               </a>
@@ -163,7 +162,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
-                className="w-9 h-9 bg-white text-black border-2 border-black flex items-center justify-center hover:bg-black hover:text-white transition-colors"
+                className="w-9 h-9 bg-white text-black border-2 border-white flex items-center justify-center hover:bg-red-600 hover:text-white hover:border-red-600 transition-colors"
               >
                 <i className="fa-brands fa-instagram text-sm" />
               </a>
@@ -172,7 +171,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="WhatsApp"
-                className="w-9 h-9 bg-white text-black border-2 border-black flex items-center justify-center hover:bg-black hover:text-white transition-colors"
+                className="w-9 h-9 bg-white text-black border-2 border-white flex items-center justify-center hover:bg-red-600 hover:text-white hover:border-red-600 transition-colors"
               >
                 <i className="fa-brands fa-whatsapp text-sm" />
               </a>
@@ -182,31 +181,31 @@ export default function Footer() {
         </div>
 
         {/* Global Security & Copyright Bar */}
-        <div className="mt-10 sm:mt-12 pt-5 sm:pt-6 border-t-3 border-black flex flex-col md:flex-row justify-between items-center font-bold text-[10px] sm:text-xs uppercase gap-3 sm:gap-4 text-center md:text-left">
-          <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center md:justify-start gap-2 sm:gap-4 text-black/90">
+        <div className="mt-10 sm:mt-12 pt-5 sm:pt-6 border-t-2 border-white/20 flex flex-col md:flex-row justify-between items-center font-bold text-[10px] sm:text-xs uppercase gap-3 sm:gap-4 text-center md:text-left">
+          <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center md:justify-start gap-2 sm:gap-4 text-white/70">
             <p className="text-[10px] sm:text-xs">© 2026 Placingnes Business Solutions Pvt. Ltd.</p>
             <span className="hidden sm:inline">|</span>
             <span className="text-[9px] sm:text-[11px]">🛡️ 100% IP Transfer &amp; Strict NDA Guaranteed</span>
           </div>
-          <div className="flex flex-wrap justify-center md:justify-end gap-3 sm:gap-4 md:gap-5 text-black text-[10px] sm:text-xs">
+          <div className="flex flex-wrap justify-center md:justify-end gap-3 sm:gap-4 md:gap-5 text-white/80 text-[10px] sm:text-xs">
             <button
               type="button"
               onClick={() => setActiveDoc('privacy')}
-              className="hover:underline uppercase font-bold cursor-pointer whitespace-nowrap"
+              className="hover:text-red-500 hover:underline uppercase font-bold cursor-pointer whitespace-nowrap transition-colors"
             >
               Privacy Policy
             </button>
             <button
               type="button"
               onClick={() => setActiveDoc('terms')}
-              className="hover:underline uppercase font-bold cursor-pointer whitespace-nowrap"
+              className="hover:text-red-500 hover:underline uppercase font-bold cursor-pointer whitespace-nowrap transition-colors"
             >
               Terms of Service
             </button>
             <button
               type="button"
               onClick={() => setActiveDoc('security')}
-              className="hover:underline uppercase font-bold cursor-pointer whitespace-nowrap"
+              className="hover:text-red-500 hover:underline uppercase font-bold cursor-pointer whitespace-nowrap transition-colors"
             >
               Security Overview
             </button>

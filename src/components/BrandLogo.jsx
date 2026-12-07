@@ -34,7 +34,7 @@ export default function BrandLogo({ size = 'sm', className = '', showLogoImage =
       aria-label="Placingnes"
       style={{ display: 'flex' }}
     >
-      {showLogoImage && (
+      {showLogoImage && size !== 'sm' && (
         <img 
           src="/assets/logo.png" 
           alt="Placingnes" 
