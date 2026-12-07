@@ -3,25 +3,6 @@ import React, { useState, useEffect } from 'react';
 const titleToId = (title) =>
   title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 
-const SERVICE_TO_CONTACT_OPTION = {
-  'autonomous-ai-agents': 'Autonomous AI Agents & RAG Systems',
-  'enterprise-rag-systems': 'Autonomous AI Agents & RAG Systems',
-  'custom-crm-architectures': 'CRM & ERP Enterprise Architecture',
-  'enterprise-erp-systems': 'CRM & ERP Enterprise Architecture',
-  'custom-saas-platforms': 'Custom SaaS Platform Development',
-  'ios-android-applications': 'Mobile App Development (iOS & Android)',
-  'devops-cloud-architecture': 'Cloud Infrastructure & DevOps (AWS/GCP)',
-  'full-stack-web-engineering': 'Full-Stack Web Engineering',
-  'paid-media-meta-google-ads': 'Performance Paid Media (Meta & Google Ads)',
-  'webspace-optimization-seo': 'Technical SEO & Organic Dominance',
-  'celebrity-influencer-alliances': 'Celebrity & Influencer Endorsements',
-  'high-conversion-video-ads': 'Brand, Video & Social Growth Studio',
-  'brand-identity-positioning': 'Brand, Video & Social Growth Studio',
-  'social-media-dominance': 'Brand, Video & Social Growth Studio',
-  'global-event-management': 'Full-Service Tech + Marketing Pod',
-  'funnel-optimization-cro': 'Performance Paid Media (Meta & Google Ads)'
-};
-
 export default function Services({ onSelectService }) {
   const [activeTab, setActiveTab] = useState('all');
   const [selectedService, setSelectedService] = useState(null);
@@ -74,11 +55,9 @@ export default function Services({ onSelectService }) {
 
   const handleRequestService = () => {
     if (!selectedService) return;
-    const mapped =
-      SERVICE_TO_CONTACT_OPTION[selectedService.id] || 'Full-Service Tech + Marketing Pod';
     setSelectedService(null);
     if (onSelectService) {
-      onSelectService(mapped);
+      onSelectService();
     } else {
       document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
     }

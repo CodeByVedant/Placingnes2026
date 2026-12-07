@@ -1,10 +1,10 @@
 import React from 'react';
 
 export default function Pricing({ onSelectPlan }) {
-  const handleSelect = (e, service, budget) => {
+  const handleSelect = (e) => {
     if (!onSelectPlan) return;
     e.preventDefault();
-    onSelectPlan({ service, budget });
+    onSelectPlan();
   };
   return (
     <section id="pricing" className="relative py-24 bg-white border-t-3 border-b-3 border-black">

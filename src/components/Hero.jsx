@@ -51,9 +51,9 @@ export default function Hero() {
             </div>
 
             {/* Main Headline */}
-            <h1 className="font-tech text-4xl sm:text-6xl md:text-7xl lg:text-[4.6rem] leading-[0.95] text-black tracking-tight mb-6">
+            <h1 className="font-tech text-3xl sm:text-5xl md:text-6xl lg:text-[4.6rem] leading-[1.02] sm:leading-[0.95] text-black tracking-tight mb-6">
               ENGINEERED FOR <span className="text-red-600 underline decoration-black decoration-4">VELOCITY</span>.<br />
-              SCALED FOR <span className="bg-yellow-300 px-2 py-0.5 border-2 border-black">LEGENDARY</span> REVENUE.
+              SCALED FOR <span className="bg-yellow-300 px-2 py-0.5 border-2 border-black inline-block mt-1 sm:mt-0">LEGENDARY</span> REVENUE.
             </h1>
 
             {/* Sub-headline / Mission statement */}
@@ -112,14 +112,14 @@ export default function Hero() {
           <div className="lg:col-span-5 relative">
             <div className="panel bg-black text-white p-0 overflow-hidden shadow-[8px_8px_0_#E21818] border-3 border-black">
               {/* Terminal Title Bar */}
-              <div className="bg-[#18181E] px-4 py-2.5 border-b-2 border-[#2E2E38] flex justify-between items-center text-xs font-mono">
-                <div className="flex items-center gap-2">
-                  <span className="w-3 h-3 rounded-full bg-red-500 inline-block" />
-                  <span className="w-3 h-3 rounded-full bg-yellow-400 inline-block" />
-                  <span className="w-3 h-3 rounded-full bg-green-500 inline-block" />
-                  <span className="text-gray-400 ml-2 font-bold">placingnes-core-telemetry // v2.6</span>
+              <div className="bg-[#18181E] px-3 sm:px-4 py-2.5 border-b-2 border-[#2E2E38] flex justify-between items-center gap-2 text-xs font-mono">
+                <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
+                  <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-red-500 inline-block shrink-0" />
+                  <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-yellow-400 inline-block shrink-0" />
+                  <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-green-500 inline-block shrink-0" />
+                  <span className="text-gray-400 ml-1 sm:ml-2 font-bold truncate">placingnes-core-telemetry // v2.6</span>
                 </div>
-                <span className="text-[10px] bg-green-950 text-green-400 border border-green-700 px-2 py-0.5 rounded font-bold uppercase">
+                <span className="text-[10px] bg-green-950 text-green-400 border border-green-700 px-2 py-0.5 rounded font-bold uppercase shrink-0">
                   ● LIVE
                 </span>
               </div>

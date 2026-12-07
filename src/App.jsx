@@ -1,10 +1,13 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ThemeProvider } from './context/ThemeContext';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Home from './pages/Home';
+import Loader from './components/Loader';
 
 export default function App() {
+  const [isLoading, setIsLoading] = useState(true);
+
   useEffect(() => {
     // Ensure clean body state
     document.body.classList.remove('loading-active');
@@ -30,6 +33,9 @@ export default function App() {
 
   return (
     <ThemeProvider>
+      {/* Loader - Shows for 2 seconds on initial load */}
+      {isLoading && <Loader onFinish={() => setIsLoading(false)} />}
+
       <div className="min-h-screen selection:bg-yellow-300 selection:text-black" style={{ 
         backgroundColor: 'var(--bg-primary)', 
         color: 'var(--text-primary)' 

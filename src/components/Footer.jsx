@@ -79,86 +79,102 @@ export default function Footer() {
   return (
     <footer
       style={{ background: 'var(--red)', borderTop: '6px solid var(--black)' }}
-      className="py-16 text-black relative z-10"
+      className="py-12 md:py-16 text-black relative z-10"
     >
-      <div className="mx-auto max-w-7xl px-4 md:px-6">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 md:px-8">
 
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4 font-bold footer-grid">
+        <div className="grid gap-6 md:gap-8 lg:gap-10 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 font-bold">
 
           {/* Col 1: Corporate Info */}
-          <div className="flex flex-col gap-4">
-            <BrandLogo size="footer" />
-            <span className="tag tag-black text-[11px] font-black inline-block w-fit">
+          <div className="flex flex-col gap-3">
+            <div className="mb-1">
+              <BrandLogo size="footer" />
+            </div>
+            <span className="tag tag-black text-[10px] sm:text-[11px] font-black inline-block w-fit">
               GLOBAL TECH &amp; GROWTH STUDIO
             </span>
-            <p className="text-xs text-black/90 font-medium leading-relaxed">
+            <p className="text-[11px] sm:text-xs text-black/90 font-medium leading-relaxed max-w-xs">
               Engineering autonomous AI systems, custom SaaS, and enterprise mobile apps paired with high-performance international digital marketing.
             </p>
-            <div className="text-[11px] font-bold text-black/80 space-y-1">
+            <div className="text-[10px] sm:text-[11px] font-bold text-black/80 space-y-1">
               <p>📍 Global HQ: Mumbai, India</p>
-              <p>🌍 Cross-Timezone: US · UK · UAE · APAC</p>
+              <p>🌍 US · UK · UAE · APAC</p>
             </div>
           </div>
 
           {/* Col 2: Pillar 1 - Tech Engineering */}
-          <div>
-            <p className="font-tech text-xl text-black mb-4">AI &amp; Tech Systems</p>
-            <ul className="space-y-2 text-xs uppercase font-extrabold text-black/90">
-              <li><a href="#services" className="hover:underline decoration-2">Autonomous AI Agents</a></li>
-              <li><a href="#services" className="hover:underline decoration-2">Enterprise RAG Systems</a></li>
-              <li><a href="#services" className="hover:underline decoration-2">Custom CRM &amp; ERP Platforms</a></li>
-              <li><a href="#services" className="hover:underline decoration-2">Multi-Tenant SaaS</a></li>
-              <li><a href="#services" className="hover:underline decoration-2">iOS &amp; Android Apps</a></li>
-              <li><a href="#services" className="hover:underline decoration-2">DevOps &amp; Cloud (AWS/GCP)</a></li>
+          <div className="break-words">
+            <p className="font-tech text-base sm:text-lg text-black mb-3">AI &amp; Tech Systems</p>
+            <ul className="space-y-1.5 text-[10px] sm:text-[11px] uppercase font-extrabold text-black/90">
+              <li><a href="#services" className="hover:underline decoration-2 inline-block">Autonomous AI Agents</a></li>
+              <li><a href="#services" className="hover:underline decoration-2 inline-block">Enterprise RAG Systems</a></li>
+              <li><a href="#services" className="hover:underline decoration-2 inline-block">Custom CRM &amp; ERP</a></li>
+              <li><a href="#services" className="hover:underline decoration-2 inline-block">Multi-Tenant SaaS</a></li>
+              <li><a href="#services" className="hover:underline decoration-2 inline-block">iOS &amp; Android Apps</a></li>
+              <li><a href="#services" className="hover:underline decoration-2 inline-block">DevOps &amp; Cloud</a></li>
             </ul>
           </div>
 
           {/* Col 3: Pillar 2 - Growth & Marketing */}
-          <div>
-            <p className="font-tech text-xl text-black mb-4">Growth &amp; Marketing</p>
-            <ul className="space-y-2 text-xs uppercase font-extrabold text-black/90">
-              <li><a href="#services" className="hover:underline decoration-2">Paid Media (Meta &amp; Google)</a></li>
-              <li><a href="#services" className="hover:underline decoration-2">Technical SEO &amp; Optimization</a></li>
-              <li><a href="#services" className="hover:underline decoration-2">Celebrity Endorsements</a></li>
-              <li><a href="#services" className="hover:underline decoration-2">High-Conversion Video Studio</a></li>
-              <li><a href="#services" className="hover:underline decoration-2">Corporate Brand Identity</a></li>
-              <li><a href="#services" className="hover:underline decoration-2">CRO &amp; Funnel Architecture</a></li>
+          <div className="break-words">
+            <p className="font-tech text-base sm:text-lg text-black mb-3">Growth &amp; Marketing</p>
+            <ul className="space-y-1.5 text-[10px] sm:text-[11px] uppercase font-extrabold text-black/90">
+              <li><a href="#services" className="hover:underline decoration-2 inline-block">Paid Media</a></li>
+              <li><a href="#services" className="hover:underline decoration-2 inline-block">Technical SEO</a></li>
+              <li><a href="#services" className="hover:underline decoration-2 inline-block">Celebrity Endorsements</a></li>
+              <li><a href="#services" className="hover:underline decoration-2 inline-block">Video Production</a></li>
+              <li><a href="#services" className="hover:underline decoration-2 inline-block">Brand Identity</a></li>
+              <li><a href="#services" className="hover:underline decoration-2 inline-block">CRO &amp; Funnels</a></li>
             </ul>
           </div>
 
           {/* Col 4: Executive Escalation & Legal */}
-          <div>
-            <p className="font-tech text-xl text-black mb-4">Executive Desk</p>
+          <div className="break-words">
+            <p className="font-tech text-base sm:text-lg text-black mb-3">Executive Desk</p>
             <div className="space-y-2 text-xs font-bold mb-4">
-              <p className="text-black/80">Co-Founder &amp; Tech Lead:</p>
+              <p className="text-black/80 text-[11px]">Co-Founder &amp; Tech Lead:</p>
               <a
                 href="mailto:rudravanshi@placingnes.com"
-                className="block text-white bg-black px-3 py-2 border-2 border-black hover:bg-yellow-400 hover:text-black transition-colors"
+                className="block text-white bg-black px-2.5 py-2 border-2 border-black hover:bg-yellow-400 hover:text-black transition-colors break-all text-[11px]"
               >
                 rudravanshi@placingnes.com
               </a>
-              <p className="text-[11px] text-black/80">Direct Line: +91 88 57 85 76 67</p>
+              <a 
+                href="tel:+918857857667"
+                className="block text-[10px] sm:text-[11px] text-black/80 hover:text-black hover:underline"
+              >
+                📞 +91 88 57 85 76 67
+              </a>
             </div>
 
-            <p className="text-[11px] font-black uppercase text-black mb-2">Connect Across Networks</p>
-            <div className="flex flex-wrap gap-2 mb-4 footer-social">
+            <p className="text-[10px] font-black uppercase text-black mb-2">Connect</p>
+            <div className="flex flex-wrap gap-2 footer-social">
               <a
                 href="https://www.linkedin.com/company/placingnes/"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
-                className="w-10 h-10 bg-white text-black border-2 border-black flex items-center justify-center hover:bg-black hover:text-white transition-colors"
+                className="w-9 h-9 bg-white text-black border-2 border-black flex items-center justify-center hover:bg-black hover:text-white transition-colors"
               >
-                <i className="fa-brands fa-linkedin-in text-base" />
+                <i className="fa-brands fa-linkedin-in text-sm" />
               </a>
               <a
                 href="https://www.instagram.com/placingnes?igsh=MXJ6ZXE4MnV0aXozcg=="
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
-                className="w-10 h-10 bg-white text-black border-2 border-black flex items-center justify-center hover:bg-black hover:text-white transition-colors"
+                className="w-9 h-9 bg-white text-black border-2 border-black flex items-center justify-center hover:bg-black hover:text-white transition-colors"
               >
-                <i className="fa-brands fa-instagram text-base" />
+                <i className="fa-brands fa-instagram text-sm" />
+              </a>
+              <a
+                href="https://wa.me/918857857667"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="WhatsApp"
+                className="w-9 h-9 bg-white text-black border-2 border-black flex items-center justify-center hover:bg-black hover:text-white transition-colors"
+              >
+                <i className="fa-brands fa-whatsapp text-sm" />
               </a>
             </div>
           </div>
@@ -166,31 +182,31 @@ export default function Footer() {
         </div>
 
         {/* Global Security & Copyright Bar */}
-        <div className="mt-12 pt-6 border-t-3 border-black flex flex-col md:flex-row justify-between items-center font-bold text-xs uppercase gap-4">
-          <div className="flex flex-wrap items-center gap-4 text-black/90">
-            <p>© 2026 Placingnes Business Solutions Pvt. Ltd. All rights reserved.</p>
-            <span className="hidden md:inline">|</span>
-            <span className="text-[11px]">🛡️ 100% IP Transfer &amp; Strict NDA Guaranteed</span>
+        <div className="mt-10 sm:mt-12 pt-5 sm:pt-6 border-t-3 border-black flex flex-col md:flex-row justify-between items-center font-bold text-[10px] sm:text-xs uppercase gap-3 sm:gap-4 text-center md:text-left">
+          <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center md:justify-start gap-2 sm:gap-4 text-black/90">
+            <p className="text-[10px] sm:text-xs">© 2026 Placingnes Business Solutions Pvt. Ltd.</p>
+            <span className="hidden sm:inline">|</span>
+            <span className="text-[9px] sm:text-[11px]">🛡️ 100% IP Transfer &amp; Strict NDA Guaranteed</span>
           </div>
-          <div className="flex flex-wrap gap-5 text-black">
+          <div className="flex flex-wrap justify-center md:justify-end gap-3 sm:gap-4 md:gap-5 text-black text-[10px] sm:text-xs">
             <button
               type="button"
               onClick={() => setActiveDoc('privacy')}
-              className="hover:underline uppercase font-bold cursor-pointer"
+              className="hover:underline uppercase font-bold cursor-pointer whitespace-nowrap"
             >
               Privacy Policy
             </button>
             <button
               type="button"
               onClick={() => setActiveDoc('terms')}
-              className="hover:underline uppercase font-bold cursor-pointer"
+              className="hover:underline uppercase font-bold cursor-pointer whitespace-nowrap"
             >
               Terms of Service
             </button>
             <button
               type="button"
               onClick={() => setActiveDoc('security')}
-              className="hover:underline uppercase font-bold cursor-pointer"
+              className="hover:underline uppercase font-bold cursor-pointer whitespace-nowrap"
             >
               Security Overview
             </button>
@@ -202,20 +218,20 @@ export default function Footer() {
       {/* In-Page Legal / Security Modal */}
       {currentDoc && (
         <div
-          className="fixed inset-0 z-[140] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-[140] bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4"
           role="dialog"
           aria-modal="true"
           aria-labelledby="legal-modal-title"
           onClick={() => setActiveDoc(null)}
         >
           <div
-            className="panel-static bg-white text-black w-full max-w-xl max-h-[85vh] overflow-y-auto p-6 sm:p-8 border-3 border-black shadow-[8px_8px_0_#FFD700]"
+            className="panel-static bg-white text-black w-full max-w-xl max-h-[85vh] overflow-y-auto p-5 sm:p-6 md:p-8 border-3 border-black shadow-[8px_8px_0_#FFD700]"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-start justify-between gap-4 pb-4 border-b-2 border-black">
+            <div className="flex items-start justify-between gap-3 sm:gap-4 pb-3 sm:pb-4 border-b-2 border-black">
               <div>
-                <span className="tag tag-black text-[10px] mb-1.5">{currentDoc.tag}</span>
-                <h3 id="legal-modal-title" className="font-tech text-2xl sm:text-3xl text-black leading-none">
+                <span className="tag tag-black text-[9px] sm:text-[10px] mb-1.5">{currentDoc.tag}</span>
+                <h3 id="legal-modal-title" className="font-tech text-xl sm:text-2xl md:text-3xl text-black leading-none">
                   {currentDoc.title}
                 </h3>
               </div>
@@ -223,27 +239,27 @@ export default function Footer() {
                 type="button"
                 onClick={() => setActiveDoc(null)}
                 aria-label="Close modal"
-                className="w-9 h-9 border-2 border-black bg-white hover:bg-yellow-300 flex items-center justify-center font-black cursor-pointer shrink-0"
+                className="w-8 h-8 sm:w-9 sm:h-9 border-2 border-black bg-white hover:bg-yellow-300 flex items-center justify-center font-black cursor-pointer shrink-0"
               >
-                <i className="fa-solid fa-xmark" />
+                <i className="fa-solid fa-xmark text-sm sm:text-base" />
               </button>
             </div>
 
-            <div className="space-y-4 mt-5">
+            <div className="space-y-3 sm:space-y-4 mt-4 sm:mt-5">
               {currentDoc.sections.map((sec, idx) => (
-                <div key={idx} className="bg-gray-50 p-4 border-2 border-black">
-                  <p className="font-tech text-sm text-red-600 mb-1">{sec.heading}</p>
-                  <p className="text-xs font-semibold text-gray-800 leading-relaxed">{sec.body}</p>
+                <div key={idx} className="bg-gray-50 p-3 sm:p-4 border-2 border-black">
+                  <p className="font-tech text-xs sm:text-sm text-red-600 mb-1">{sec.heading}</p>
+                  <p className="text-[11px] sm:text-xs font-semibold text-gray-800 leading-relaxed">{sec.body}</p>
                 </div>
               ))}
             </div>
 
-            <div className="mt-6 pt-4 border-t-2 border-black flex justify-between items-center text-[11px] font-bold text-gray-600">
-              <span>Placingnes Business Solutions Pvt. Ltd.</span>
+            <div className="mt-5 sm:mt-6 pt-3 sm:pt-4 border-t-2 border-black flex flex-col sm:flex-row justify-between items-center gap-3 text-[10px] sm:text-[11px] font-bold text-gray-600">
+              <span className="text-center sm:text-left">Placingnes Business Solutions Pvt. Ltd.</span>
               <button
                 type="button"
                 onClick={() => setActiveDoc(null)}
-                className="btn btn-black text-xs py-2 px-5 cursor-pointer"
+                className="btn btn-black text-xs py-2 px-5 cursor-pointer w-full sm:w-auto"
               >
                 Close
               </button>

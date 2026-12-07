@@ -258,13 +258,13 @@ export default function Team() {
         </div>
 
         {/* Co-Founder Feature Box (Spans Across 2 Columns on Desktop) */}
-        <div className="panel bg-white text-black p-7 md:p-9 border-3 border-black shadow-[6px_6px_0_#FFD700] mb-8">
-          <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 pb-6 border-b border-gray-200">
-            <div className="flex items-center gap-5">
-              <div className="w-16 h-16 md:w-20 md:h-20 bg-yellow-400 text-black border-3 border-black flex items-center justify-center text-3xl md:text-4xl shadow-[4px_4px_0_#FFF] shrink-0">
+        <div className="panel bg-white text-black p-5 sm:p-7 md:p-9 border-3 border-black shadow-[6px_6px_0_#FFD700] mb-8">
+          <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5 sm:gap-6 pb-6 border-b border-gray-200">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5 w-full lg:w-auto">
+              <div className="w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20 bg-yellow-400 text-black border-3 border-black flex items-center justify-center text-2xl sm:text-3xl md:text-4xl shadow-[4px_4px_0_#FFF] shrink-0">
                 <i className={CO_FOUNDER.primaryIcon} />
               </div>
-              <div>
+              <div className="min-w-0">
                 <div className="flex items-center gap-2 mb-1.5 flex-wrap">
                   <span className="text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 border-2 bg-yellow-400 text-black border-black">
                     {CO_FOUNDER.badge}
@@ -323,7 +323,7 @@ export default function Team() {
           {TEAM_MEMBERS.map((member, idx) => (
             <div
               key={idx}
-              className="panel bg-white p-7 md:p-8 border-3 border-black flex flex-col justify-between shadow-[6px_6px_0_#080808] hover:shadow-[9px_9px_0_#E21818] transition-all duration-200"
+              className="panel bg-white p-5 sm:p-7 md:p-8 border-3 border-black flex flex-col justify-between shadow-[6px_6px_0_#080808] hover:shadow-[9px_9px_0_#E21818] transition-all duration-200"
             >
               <div>
                 {/* Header: Badge & Role Icon */}
@@ -332,7 +332,7 @@ export default function Team() {
                     {member.badge}
                   </span>
                   <div
-                    className="w-9 h-9 border-2 border-black flex items-center justify-center text-sm shadow-[2px_2px_0_#080808]"
+                    className="w-9 h-9 border-2 border-black flex items-center justify-center text-sm shadow-[2px_2px_0_#080808] shrink-0"
                     style={{ backgroundColor: member.accentColor, color: member.accentColor === '#FFD700' ? '#000' : '#FFF' }}
                     title={member.displayRole}
                   >
@@ -341,16 +341,16 @@ export default function Team() {
                 </div>
 
                 {/* Profile Block with Multi-Role Indicators */}
-                <div className="flex items-center gap-4 mb-4">
+                <div className="flex items-start sm:items-center gap-3.5 sm:gap-4 mb-4">
                   <div
-                    className="w-16 h-16 border-3 border-black flex items-center justify-center text-2xl shadow-[3px_3px_0_#080808] shrink-0"
+                    className="w-14 h-14 sm:w-16 sm:h-16 border-3 border-black flex items-center justify-center text-xl sm:text-2xl shadow-[3px_3px_0_#080808] shrink-0"
                     style={{ backgroundColor: member.accentColor, color: member.accentColor === '#FFD700' ? '#000' : '#FFF' }}
                   >
                     <i className={member.primaryIcon} />
                   </div>
 
-                  <div>
-                    <h3 className="font-tech text-2xl text-black leading-tight">
+                  <div className="min-w-0">
+                    <h3 className="font-tech text-xl sm:text-2xl text-black leading-tight">
                       {member.name}
                     </h3>
                     <p className="text-xs font-black text-red-600 uppercase tracking-wide">
@@ -358,7 +358,7 @@ export default function Team() {
                     </p>
 
                     {/* Multi-Icon Role Indicators */}
-                    <div className="flex items-center gap-1.5 mt-1.5">
+                    <div className="flex flex-wrap items-center gap-1.5 mt-1.5">
                       {member.roleIcons.map((ri, rIdx) => (
                         <span
                           key={rIdx}

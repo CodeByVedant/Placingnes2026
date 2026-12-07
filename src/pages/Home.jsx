@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import Hero from '../components/Hero';
 import Ticker from '../components/Ticker';
 import TrustBadges from '../components/TrustBadges';
@@ -14,22 +14,9 @@ import Testimonials from '../components/Testimonials';
 import Pricing from '../components/Pricing';
 import Team from '../components/Team';
 import Contact from '../components/Contact';
-import Toast from '../components/Toast';
 
-export default function Home({ onMessageSent }) {
-  const [showToast, setShowToast] = useState(false);
-  const [preselectedInquiry, setPreselectedInquiry] = useState(null);
-
-  const handleMessageSent = () => {
-    setShowToast(true);
-    setTimeout(() => {
-      setShowToast(false);
-    }, 4500);
-    if (onMessageSent) onMessageSent();
-  };
-
-  const handleSelectInquiry = (selection) => {
-    setPreselectedInquiry({ ...selection, key: Date.now() });
+export default function Home() {
+  const scrollToContact = () => {
     const contactEl = document.getElementById('contact');
     if (contactEl) {
       contactEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -37,60 +24,51 @@ export default function Home({ onMessageSent }) {
   };
 
   return (
-    <>
-      {/* Success Notification */}
-      <Toast show={showToast} />
+    <main>
+      {/* Enterprise Command Hero */}
+      <Hero />
 
-      {/* Main Content Sections */}
-      <main>
-        {/* Enterprise Command Hero */}
-        <Hero />
+      {/* Trust & Security Badges */}
+      <TrustBadges />
 
-        {/* Trust & Security Badges */}
-        <TrustBadges />
+      {/* Global Capabilities Marquee Ticker */}
+      <Ticker />
 
-        {/* Global Capabilities Marquee Ticker */}
-        <Ticker />
+      {/* Enterprise Cloud & Tech Stack Showcase */}
+      <TechStack />
 
-        {/* Enterprise Cloud & Tech Stack Showcase */}
-        <TechStack />
+      {/* Social Proof & Live Activity */}
+      <SocialProof />
 
-        {/* Social Proof & Live Activity */}
-        <SocialProof />
+      {/* About Architecture & Manifesto */}
+      <About />
 
-        {/* About Architecture & Manifesto */}
-        <About />
+      {/* Dual-Pillar Tech & Growth Services */}
+      <Services onSelectService={scrollToContact} />
 
-        {/* Dual-Pillar Tech & Growth Services */}
-        <Services onSelectService={(service) => handleSelectInquiry({ service })} />
+      {/* 4-Step Battle-Tested Engineering Methodology */}
+      <Process />
 
-        {/* 4-Step Battle-Tested Engineering Methodology */}
-        <Process />
+      {/* Why International Teams Trust Placingnes */}
+      <WhyUs />
 
-        {/* Why International Teams Trust Placingnes */}
-        <WhyUs />
+      {/* Zero-Risk Guarantee */}
+      <Guarantee />
 
-        {/* Zero-Risk Guarantee */}
-        <Guarantee />
+      {/* Verified Quantified Case Studies */}
+      <Portfolio />
 
-        {/* Verified Quantified Case Studies */}
-        <Portfolio />
+      {/* Global Executive Endorsements */}
+      <Testimonials />
 
-        {/* Global Executive Endorsements */}
-        <Testimonials />
+      {/* Transparent International Engagement Tiers */}
+      <Pricing onSelectPlan={scrollToContact} />
 
-        {/* Transparent International Engagement Tiers */}
-        <Pricing onSelectPlan={handleSelectInquiry} />
+      {/* Core Engineering Leadership Team */}
+      <Team />
 
-        {/* Core Engineering Leadership Team */}
-        <Team />
-
-        {/* Enterprise Intake with Direct Co-Founder Access */}
-        <Contact
-          onMessageSent={handleMessageSent}
-          preselectedInquiry={preselectedInquiry}
-        />
-      </main>
-    </>
+      {/* Executive Contact Desk */}
+      <Contact />
+    </main>
   );
 }

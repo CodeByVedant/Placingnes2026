@@ -22,7 +22,7 @@ export default function TechStack() {
               BUILT WITH BATTLE-TESTED MODERN INFRASTRUCTURE
             </h2>
           </div>
-          <div className="flex items-center gap-3 text-xs font-bold text-gray-300">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-[11px] sm:text-xs font-bold text-gray-300">
             <span className="px-3 py-1 bg-zinc-900 border border-zinc-700">🇺🇸 North America</span>
             <span className="px-3 py-1 bg-zinc-900 border border-zinc-700">🇬🇧 United Kingdom</span>
             <span className="px-3 py-1 bg-zinc-900 border border-zinc-700">🇦🇪 UAE / Middle East</span>
